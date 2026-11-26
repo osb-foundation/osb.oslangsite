@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSLANG — Official website — OSLANG 0.8</title>
+<meta name="description" content="Official OSLANG website and documentation">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">OSLANG</span>
+      <span class="brand-name">OSLANG</span>
+    </a>
+    <span class="version-badge">v0.8</span>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    <nav class="top-nav" id="site-nav" hidden>
+      <a href="index.html">Home</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="versions.html">Version History</a>
+      <a href="ecosystem.html">OSB Ecosystem</a>
+      <a href="https://github.com/osb-foundation/osb.oslang" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="header-search" role="search" aria-label="Search documentation">
+      <input type="search" id="search-input" placeholder="Search documentation…" aria-controls="search-results" autocomplete="off" spellcheck="false">
+      <div id="search-results" class="search-results-panel" hidden></div>
+      <div id="search-empty" class="search-empty" hidden>No results found.</div>
+      <span id="search-index-path" data-path="assets/search/index.json" hidden></span>
+    </div>
+  </div>
+</header>
+
+
+
+<main class="page-main">
+  
+  
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">OSLANG 0.8</div>
+    <h1>The approachable scripting language for OSB.</h1>
+    <p class="hero-sub">OSLANG is a dynamically typed, interpreted programming language influenced by Euphoria, BASIC, and Python. It supports procedural, object-oriented, and event-driven programming with order-independent declarations and multi-file programs.</p>
+    <div class="hero-cta">
+      <a href="docs/index.html" class="btn btn-primary">Documentation</a>
+      <a href="docs/examples/index.html" class="btn btn-secondary">Examples</a>
+      <a href="downloads.html" class="btn btn-secondary">Downloads</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>What is OSLANG?</h2>
+  <p>OSLANG is the scripting language for <strong>OSB (Operating System, made Basic)</strong>, a DOS-inspired operating system built from scratch. It is a complete language stack: lexer, parser, compiler, and runtime. Programs are stored in <code>.osl</code> files and executed by the OSLANG interpreter, with <code>FUNCTION MAIN()</code> as the entry point.</p>
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>Design influences</h3>
+      <p>OSLANG draws design influence from <strong>Euphoria</strong>, <strong>BASIC</strong>, and <strong>Python</strong> — approachable syntax, readability, and rapid development. These are influences, not claims of syntax or semantic compatibility with any of them.</p>
+    </div>
+    <div class="card">
+      <h3>Programming model</h3>
+      <p>Procedural, object-oriented, and event-driven. Dynamically typed with type stability, classes with single inheritance, closures, enums, and a standard library under the <code>OSL.*</code> namespace.</p>
+    </div>
+    <div class="card">
+      <h3>Relationship with OSB</h3>
+      <p>OSLANG is a programming language; OSB is an operating system. They are related, separate projects. OSLANG scripts run on the OSB platform and can use host capabilities through <code>OSL.*</code> and <code>OSB.*</code> APIs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <h2>Design goals (OSLANG 0.8)</h2>
+  <ul class="goals">
+    <li><strong>Object identity and equality</strong> — formalize language-level object identity, equality by value category, closure equality, and object lifetime.</li>
+    <li><strong>Closure equality (breaking)</strong> — closures now compare by identity; a closure equals itself, distinct closures remain unequal.</li>
+    <li><strong>No new syntax</strong> — 0.8 introduces no new syntax, operators, or standard-library additions; it preserves OSLANG 0.73 semantics.</li>
+    <li><strong>Allocation failure deferred</strong> — out-of-memory behavior remains unresolved; no catchable OOM guarantee is introduced.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Get started</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>Read the documentation</h3>
+      <p>Complete language reference, standard library, and examples for OSLANG 0.8.</p>
+      <a href="docs/index.html" class="btn btn-tertiary">Open docs</a>
+    </div>
+    <div class="card">
+      <h3>Install the editor extension</h3>
+      <p>Syntax highlighting and IntelliSense for VS Code / VSCodium (v0.1.4).</p>
+      <a href="downloads.html#vscode-extension" class="btn btn-tertiary">Download VSIX</a>
+    </div>
+    <div class="card">
+      <h3>Runtime download</h3>
+      <p>No official interpreter release has been published yet.</p>
+      <a href="downloads.html#runtime" class="btn btn-tertiary">Check status</a>
+    </div>
+  </div>
+</section>
+
+  
+</main>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">OSLANG</span>
+      <span class="brand-name">OSLANG 0.8</span>
+    </div>
+    <p>OSLANG 0.8 — the scripting language for OSB (Operating System, made Basic).</p>
+    <nav class="footer-nav">
+      <a href="https://github.com/osb-foundation/osb.oslang">Source repository</a>
+      <a href="https://github.com/osb-foundation">OSB Foundation</a>
+      <a href="https://trello.com/b/uzVFZWqw/osb" target="_blank" rel="noopener">Public roadmap</a>
+    </nav>
+    <p class="copyright">&copy; OSB Foundation. OSLANG 0.8 documentation, MIT-licensed.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

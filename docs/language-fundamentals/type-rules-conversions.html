@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Type Rules and Conversions — OSLANG 0.8</title>
+<meta name="description" content="Type stability, TYPEOF, STR/NUMBER/BOOL conversions.">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark">OSLANG</span>
+      <span class="brand-name">OSLANG</span>
+    </a>
+    <span class="version-badge">v0.8</span>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    <nav class="top-nav" id="site-nav" hidden>
+      <a href="../../index.html">Home</a>
+      <a href="../../docs/index.html">Documentation</a>
+      <a href="../../downloads.html">Downloads</a>
+      <a href="../../versions.html">Version History</a>
+      <a href="../../ecosystem.html">OSB Ecosystem</a>
+      <a href="https://github.com/osb-foundation/osb.oslang" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="header-search" role="search" aria-label="Search documentation">
+      <input type="search" id="search-input" placeholder="Search documentation…" aria-controls="search-results" autocomplete="off" spellcheck="false">
+      <div id="search-results" class="search-results-panel" hidden></div>
+      <div id="search-empty" class="search-empty" hidden>No results found.</div>
+      <span id="search-index-path" data-path="assets/search/index.json" hidden></span>
+    </div>
+  </div>
+</header>
+
+<div class="doc-shell">
+<nav class="sidebar-nav" aria-label="Documentation"><div class="nav-section"><button class="nav-section-toggle" aria-expanded="false" aria-controls="nav-getting-started" id="btn-getting-started">Getting Started</button><ul class="nav-pages" id="nav-getting-started" hidden><li><a href="../../docs/getting-started/introduction.html">Introduction</a></li><li><a href="../../docs/getting-started/goals.html">Design Goals and Programming Model</a></li><li><a href="../../docs/getting-started/prerequisites.html">Prerequisites and Execution Environment</a></li><li><a href="../../docs/getting-started/first-program.html">First OSLANG Program</a></li><li><a href="../../docs/getting-started/running-examples.html">Running and Understanding Examples</a></li></ul></div><div class="nav-section"><button class="nav-section-toggle" aria-expanded="true" aria-controls="nav-language-fundamentals" id="btn-language-fundamentals">Language Fundamentals</button><ul class="nav-pages" id="nav-language-fundamentals"><li><a href="../../docs/language-fundamentals/source-files.html">Source Files</a></li><li><a href="../../docs/language-fundamentals/lexical-structure.html">Lexical Structure</a></li><li><a href="../../docs/language-fundamentals/comments.html">Comments</a></li><li><a href="../../docs/language-fundamentals/identifiers.html">Identifiers</a></li><li><a href="../../docs/language-fundamentals/keywords.html">Keywords</a></li><li><a href="../../docs/language-fundamentals/literals.html">Literals</a></li><li><a href="../../docs/language-fundamentals/strings-escaping.html">Strings and Escaping</a></li><li><a href="../../docs/language-fundamentals/declarations.html">Declarations</a></li><li><a href="../../docs/language-fundamentals/variables-constants.html">Variables and Constants</a></li><li><a href="../../docs/language-fundamentals/primitive-types.html">Primitive Types</a></li><li><a href="../../docs/language-fundamentals/composite-types.html">Composite Types</a></li><li><a href="../../docs/language-fundamentals/type-rules-conversions.html" class="active">Type Rules and Conversions</a></li></ul></div><div class="nav-section"><button class="nav-section-toggle" aria-expanded="false" aria-controls="nav-expressions-operators" id="btn-expressions-operators">Expressions and Operators</button><ul class="nav-pages" id="nav-expressions-operators" hidden><li><a href="../../docs/expressions-operators/expressions.html">Expressions</a></li><li><a href="../../docs/expressions-operators/arithmetic-operators.html">Arithmetic Operators</a></li><li><a href="../../docs/expressions-operators/comparison-operators.html">Comparison Operators</a></li><li><a href="../../docs/expressions-operators/logical-operators.html">Logical Operators</a></li><li><a href="../../docs/expressions-operators/assignment.html">Assignment</a></li><li><a href="../../docs/expressions-operators/operator-precedence.html">Operator Precedence</a></li><li><a href="../../docs/expressions-operators/evaluation-rules.html">Evaluation Rules</a></li></ul></div><div class="nav-section"><button class="nav-section-toggle" aria-expanded="false" aria-controls="nav-statements-control-flow" id="btn-statements-control-flow">Statements and Control Flow</button><ul class="nav-pages" id="nav-statements-control-flow" hidden><li><a href="../../docs/statements-control-flow/statement-structure.html">Statement Structure</a></li><li><a href="../../docs/statements-control-flow/conditional-statements.html">Conditional Statements</a></li><li><a href="../../docs/statements-control-flow/loops.html">Loops</a></li><li><a href="../../docs/statements-control-flow/flow-control-statements.html">Flow-Control Statements</a></li><li><a href="../../docs/statements-control-flow/program-organization.html">Program Organization</a></li></ul></div><div class="nav-section"><button class="nav-section-toggle" aria-expanded="false" aria-controls="nav-functions-scope" id="btn-functions-scope">Functions and Scope</button><ul class="nav-pages" id="nav-functions-scope" hidden><li><a href="../../docs/functions-scope/function-declarations.html">Function Declarations</a></li><li><a href="../../docs/functions-scope/parameters.html">Parameters</a></li><li><a href="../../docs/functions-scope/return-values.html">Return Values</a></li><li><a href="../../docs/functions-scope/scope-rules.html">Scope Rules</a></li><li><a href="../../docs/functions-scope/local-variables.html">Local Variables</a></li><li><a href="../../docs/functions-scope/nested-functions.html">Nested Functions</a></li><li><a href="../../docs/functions-scope/closures.html">Closures and Capture Semantics</a></li></ul></div><div class="nav-section"><button class="nav-section-toggle" aria-expanded="false" aria-controls="nav-object-oriented" id="btn-object-oriented">Object-Oriented Programming</button><ul class="nav-pages" id="nav-object-oriented" hidden><li><a href="../../docs/object-oriented/objects-classes.html">Objects and Classes</a></li><li><a href="../../docs/object-oriented/properties-methods.html">Properties and Methods</a></li><li><a href="../../docs/object-oriented/object-creation.html">Object Creation</a></li><li><a href="../../docs/object-oriented/inheritance.html">Inheritance</a></li><li><a href="../../docs/object-oriented/member-access.html">Member Access</a></li><li><a href="../../docs/object-oriented/object-identity-equality.html">Object Identity and Equality</a></li></ul></div><div class="nav-section"><button class="nav-section-toggle" aria-expanded="false" aria-controls="nav-runtime-error-handling" id="btn-runtime-error-handling">Runtime and Error Handling</button><ul class="nav-pages" id="nav-runtime-error-handling" hidden><li><a href="../../docs/runtime-error-handling/runtime-behavior.html">Runtime Behavior</a></li><li><a href="../../docs/runtime-error-handling/execution-model.html">Execution Model</a></li><li><a href="../../docs/runtime-error-handling/error-handling.html">Error Handling</a></li><li><a href="../../docs/runtime-error-handling/runtime-errors.html">Runtime Errors</a></li><li><a href="../../docs/runtime-error-handling/input-output.html">Input and Output</a></li><li><a href="../../docs/runtime-error-handling/host-interaction.html">Host Interaction</a></li></ul></div><div class="nav-section"><button class="nav-section-toggle" aria-expanded="false" aria-controls="nav-standard-library" id="btn-standard-library">Standard Library</button><ul class="nav-pages" id="nav-standard-library" hidden><li><a href="../../docs/standard-library/index.html">Standard Library Overview</a></li><li><a href="../../docs/standard-library/osl-console.html">OSL.CONSOLE</a></li><li><a href="../../docs/standard-library/osl-file.html">OSL.FILE</a></li><li><a href="../../docs/standard-library/dir.html">DIR</a></li><li><a href="../../docs/standard-library/math.html">MATH</a></li><li><a href="../../docs/standard-library/date-time.html">DATE and TIME</a></li><li><a href="../../docs/standard-library/osl-i18n.html">OSL.I18N</a></li><li><a href="../../docs/standard-library/osl-json.html">OSL.JSON</a></li><li><a href="../../docs/standard-library/osl-csv.html">OSL.CSV</a></li><li><a href="../../docs/standard-library/osl-xml.html">OSL.XML</a></li><li><a href="../../docs/standard-library/osl-cnf.html">OSL.CNF</a></li><li><a href="../../docs/standard-library/osl-app.html">OSL.APP</a></li><li><a href="../../docs/standard-library/osb-net.html">OSB.NET</a></li><li><a href="../../docs/standard-library/primitive-methods.html">Primitive Methods</a></li></ul></div><div class="nav-section"><button class="nav-section-toggle" aria-expanded="false" aria-controls="nav-examples" id="btn-examples">Examples and Recipes</button><ul class="nav-pages" id="nav-examples" hidden><li><a href="../../docs/examples/index.html">Examples Index</a></li><li><a href="../../docs/examples/first-program.html">First Program</a></li><li><a href="../../docs/examples/variables-types.html">Variables and Types</a></li><li><a href="../../docs/examples/expressions.html">Expressions</a></li><li><a href="../../docs/examples/control-flow.html">Control Flow</a></li><li><a href="../../docs/examples/functions.html">Functions</a></li><li><a href="../../docs/examples/objects-methods.html">Objects and Methods</a></li><li><a href="../../docs/examples/stdlib.html">Standard Library Usage</a></li><li><a href="../../docs/examples/advanced.html">Advanced Examples</a></li></ul></div></nav>
+<main class="doc-main">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li>
+           <li><a href="../../docs/index.html">Documentation</a></li>
+           <li><a href="../../docs/language-fundamentals/source-files.html">Language Fundamentals</a></li>
+           <li>Type Rules and Conversions</li></ol></nav>
+  
+<article class="doc-article">
+  <header class="doc-header">
+    <h1>Type Rules and Conversions</h1>
+    <p class="doc-lead">Type stability, TYPEOF, STR/NUMBER/BOOL conversions.</p>
+    <div class="doc-meta"><span class="spec-tag">Spec 0.1/0.51</span><span class="source-tag">Source: OSLANG-SPEC.md §3 · OSLANG-SPEC.md §12</span></div>
+  </header>
+  <nav class="toc" aria-label="Table of contents"><ul><li><a href="#type-rules-and-conversions">Type Rules and Conversions</a></li><li><a href="#type-stability">Type stability</a></li><li><a href="#typeof">TYPEOF</a></li><li><a href="#conversions">Conversions</a></li></ul></nav>
+  <div class="doc-body"><h1 id="type-rules-and-conversions">Type Rules and Conversions</h1>
+
+<h2 id="type-stability">Type stability</h2>
+
+<p>Once a variable holds a non-<code>NULL</code> value of a type, it keeps that type; <code>NULL</code> may be assigned until a real value arrives (0.1).</p>
+
+<h2 id="typeof">TYPEOF</h2>
+
+<p><code>TYPEOF(value)</code> returns the runtime type name:</p>
+<ul>
+<li>For a class instance, returns the class name.</li>
+<li>For an enum, returns the enum name (0.51, 0.61).</li>
+</ul>
+
+<h2 id="conversions">Conversions</h2>
+
+<table>
+<thead><tr><th>Conversion</th><th>Since</th><th>Notes</th></tr></thead>
+<tbody><tr><td><code>STR(value)</code></td><td>0.1</td><td>Convert to STRING.</td></tr><tr><td><code>NUMBER(value)</code></td><td>0.1</td><td>Convert to NUMBER.</td></tr><tr><td><code>BOOL(value)</code></td><td>0.1</td><td>Convert to BOOLEAN.</td></tr></tbody>
+</table>
+
+<p><code>SQRT</code>/<code>ABS</code>/<code>POW</code>/<code>FLOOR</code>/<code>CEIL</code> were removed as global functions in 0.4 in favor of <code>MATH.*</code>.</p>
+
+<p>Source: OSLANG-SPEC.md §3, §5, §12</p>
+</div>
+  <div class="doc-footer"><hr><p class="doc-source">Authoritative source: <a href="https://github.com/osb-foundation/osb.oslang/blob/main/OSLANG-SPEC.md">OSLANG unified specification · Types · Primitive methods</a>. <a href="https://github.com/osb-foundation/osb.oslang/blob/main/OSLANG-0.8-SPEC.md" target="_blank" rel="noopener">OSLANG 0.8 specification</a>.</p></div>
+</article>
+
+  <div class="article-nav"><span class="nav-link nav-prev disabled"></span><span class="nav-link nav-next disabled"></span></div>
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">OSLANG</span>
+      <span class="brand-name">OSLANG 0.8</span>
+    </div>
+    <p>OSLANG 0.8 — the scripting language for OSB (Operating System, made Basic).</p>
+    <nav class="footer-nav">
+      <a href="https://github.com/osb-foundation/osb.oslang">Source repository</a>
+      <a href="https://github.com/osb-foundation">OSB Foundation</a>
+      <a href="https://trello.com/b/uzVFZWqw/osb" target="_blank" rel="noopener">Public roadmap</a>
+    </nav>
+    <p class="copyright">&copy; OSB Foundation. OSLANG 0.8 documentation, MIT-licensed.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

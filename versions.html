@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Version History — OSLANG 0.8</title>
+<meta name="description" content="OSLANG language version history and changelog">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">OSLANG</span>
+      <span class="brand-name">OSLANG</span>
+    </a>
+    <span class="version-badge">v0.8</span>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    <nav class="top-nav" id="site-nav" hidden>
+      <a href="index.html">Home</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="versions.html">Version History</a>
+      <a href="ecosystem.html">OSB Ecosystem</a>
+      <a href="https://github.com/osb-foundation/osb.oslang" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="header-search" role="search" aria-label="Search documentation">
+      <input type="search" id="search-input" placeholder="Search documentation…" aria-controls="search-results" autocomplete="off" spellcheck="false">
+      <div id="search-results" class="search-results-panel" hidden></div>
+      <div id="search-empty" class="search-empty" hidden>No results found.</div>
+      <span id="search-index-path" data-path="assets/search/index.json" hidden></span>
+    </div>
+  </div>
+</header>
+
+
+
+<main class="page-main">
+  
+  <article class="doc-article"><h1 id="version-history">Version History</h1>
+
+<h2 id="documented-language-version-oslang-0-8">Documented language version: OSLANG 0.8</h2>
+
+<p>This documentation site targets <strong>OSLANG 0.8</strong> exclusively. It does not mix older or future language versions into the 0.8 reference.</p>
+
+<h2 id="version-lineage">Version lineage</h2>
+
+<table>
+<thead><tr><th>Version</th><th>Goal (from the spec)</th><th>Kind</th><th>Spec file</th><th>Documented here?</th></tr></thead>
+<tbody><tr><td>0.1</td><td>BASIC-flavoured core</td><td>initial</td><td>OSLANG 0.1 spec</td><td>No (historical)</td></tr><tr><td>0.2</td><td>Add OOP without losing BASIC simplicity</td><td>additive</td><td>OSLANG-0.2-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.3</td><td>Multi-file, <code>SWITCH</code>, events, generics, overloading, virtual/override</td><td>additive</td><td>OSLANG-0.3-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.4</td><td>Practical standard library</td><td>breaking</td><td>OSLANG-0.4-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.5</td><td>Native <code>DATE</code>/<code>TIME</code></td><td>additive</td><td>OSLANG-0.5-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.51</td><td><code>SHOW</code>, arrow functions, operators, nested arrays</td><td>additive</td><td>OSLANG-0.51-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.6</td><td><code>OSL</code> standard-library concept, <code>OSL.I18N</code></td><td>additive</td><td>OSLANG-0.6-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.61</td><td>Enums, enum sets, <code>SWITCH</code>, strings</td><td>additive</td><td>OSLANG-0.61-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.62</td><td>JSON, CSV, XML, CNF, HTTP</td><td>additive</td><td>OSLANG-0.62-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.7</td><td><code>OSL.CONSOLE</code>, <code>OSL.APP</code>, keyboard event</td><td>additive</td><td>OSLANG-0.7-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.72</td><td>Implicit <code>ME</code>, typed keyboard events, enum flags</td><td>breaking</td><td>OSLANG-0.72-SPEC.md</td><td>No (historical)</td></tr><tr><td>0.73</td><td><code>KEYCODE</code>, identifier resolution, assignment shadowing</td><td>breaking</td><td>OSLANG-0.73-SPEC.md</td><td>Base for 0.8</td></tr><tr><td><strong>0.8</strong></td><td>Object identity, equality, closure semantics, lifetime</td><td><strong>breaking</strong></td><td><strong>OSLANG-0.8-SPEC.md</strong></td><td><strong>Yes — this site</strong></td></tr></tbody>
+</table>
+
+<h2 id="what-changed-in-0-8">What changed in 0.8</h2>
+
+<p>OSLANG 0.8 is explicitly a <strong>breaking release</strong>. The normative change:</p>
+
+<ul>
+<li><strong>Closure equality</strong> becomes identity-based and reflexive: a closure equals itself; distinct closures remain unequal. Previously closures always compared unequal (including a closure with itself).</li>
+</ul>
+
+<p>Everything else is retained from 0.73:</p>
+<ul>
+<li>Equality semantics for non-closure categories.</li>
+<li>Closure capture semantics.</li>
+<li>KeyEvent classification.</li>
+<li>Object lifetime.</li>
+<li>Allocation-failure deferral.</li>
+</ul>
+
+<p><strong>No new syntax, operators, or standard-library APIs are introduced in 0.8.</strong></p>
+
+<h2 id="source-of-truth-per-section">Source of truth per section</h2>
+
+<p>Each documentation page carries a "Spec" tag and a source citation pointing to the authoritative specification file in the <code>osb.oslang</code> repository. The OSLANG 0.8 specification is the normative source for language behavior; the interpreter/runtime is implementation evidence, not permission to invent semantics.</p>
+
+<h2 id="future-versions">Future versions</h2>
+
+<p>If additional language versions are documented later, they will be explicitly versioned with their own navigation, and will not be mixed into this 0.8 reference. This site does not imply that future versions already exist.</p>
+
+<h2 id="repository">Repository</h2>
+
+<p>All specification files live in: <https://github.com/osb-foundation/osb.oslang></p>
+</article>
+  
+</main>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">OSLANG</span>
+      <span class="brand-name">OSLANG 0.8</span>
+    </div>
+    <p>OSLANG 0.8 — the scripting language for OSB (Operating System, made Basic).</p>
+    <nav class="footer-nav">
+      <a href="https://github.com/osb-foundation/osb.oslang">Source repository</a>
+      <a href="https://github.com/osb-foundation">OSB Foundation</a>
+      <a href="https://trello.com/b/uzVFZWqw/osb" target="_blank" rel="noopener">Public roadmap</a>
+    </nav>
+    <p class="copyright">&copy; OSB Foundation. OSLANG 0.8 documentation, MIT-licensed.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

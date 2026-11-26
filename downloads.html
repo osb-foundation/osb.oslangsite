@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downloads — OSLANG 0.8</title>
+<meta name="description" content="OSLANG runtime and VS Code extension downloads">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">OSLANG</span>
+      <span class="brand-name">OSLANG</span>
+    </a>
+    <span class="version-badge">v0.8</span>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    <nav class="top-nav" id="site-nav" hidden>
+      <a href="index.html">Home</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="versions.html">Version History</a>
+      <a href="ecosystem.html">OSB Ecosystem</a>
+      <a href="https://github.com/osb-foundation/osb.oslang" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="header-search" role="search" aria-label="Search documentation">
+      <input type="search" id="search-input" placeholder="Search documentation…" aria-controls="search-results" autocomplete="off" spellcheck="false">
+      <div id="search-results" class="search-results-panel" hidden></div>
+      <div id="search-empty" class="search-empty" hidden>No results found.</div>
+      <span id="search-index-path" data-path="assets/search/index.json" hidden></span>
+    </div>
+  </div>
+</header>
+
+
+
+<main class="page-main">
+  
+  <article class="doc-article"><h1 id="downloads">Downloads</h1>
+
+<p>OSLANG is distributed as two separate products: the <strong>interpreter/runtime</strong> and the <strong>VS Code/VSCodium extension</strong>. They are developed and released independently.</p>
+
+<h2 id="oslang-interpreter-runtime">OSLANG Interpreter / Runtime</h2>
+
+<h3 id="status">Status</h3>
+
+<p><div class="callout callout-danger"> <p><strong>Not yet available — no official runtime download has been published.</strong></p> <p>The <code>osb.oslang</code> repository is at version <strong>0.8.0</strong> (codename "Olorun"), but <code>release: false</code>. <code>OSLANG.EXE</code> does not exist yet, and <code>.OSL</code> dispatch is not implemented. No Windows or Linux interpreter artifacts have been published.</p> </div></p>
+
+<p>When official interpreter/runtime artifacts are published, this page will list:</p>
+
+<table>
+<thead><tr><th>Field</th><th>Description</th></tr></thead>
+<tbody><tr><td>Version</td><td>Language/runtime version (e.g. 0.8.0).</td></tr><tr><td>Platform</td><td>Windows / Linux.</td></tr><tr><td>Artifact type</td><td>Installer, ZIP, or native executable.</td></tr><tr><td>Release notes</td><td>Link to release notes.</td></tr><tr><td>Checksums</td><td>SHA-256 for verification.</td></tr><tr><td>Installation instructions</td><td>How to install and run.</td></tr></tbody>
+</table>
+
+<p>Only links to <strong>verified official release artifacts</strong> will be published. Development binaries are never linked as stable releases.</p>
+
+<h2 id="oslang-vs-code-vscodium-extension">OSLANG VS Code / VSCodium Extension</h2>
+
+<h3 id="status-v0-1-4-available">Status: v0.1.4 available</h3>
+
+<p><div class="callout callout-ok"> <p><strong>Verified official artifact.</strong> The OSLANG extension <strong>0.1.4</strong> ("Context-Aware IntelliSense") is published on the <code>osb-foundation/oslang.vscode</code> GitHub release.</p> </div></p>
+
+<table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody><tr><td>Extension version</td><td>0.1.4</td></tr><tr><td>Release name</td><td>OSLANG 0.1.4 — Context-Aware IntelliSense</td></tr><tr><td>Publisher</td><td>osb-foundation</td></tr><tr><td>VS Code engine</td><td><code>^1.80.0</code></td></tr><tr><td>Compatible with</td><td>Visual Studio Code and VSCodium</td></tr><tr><td>Asset</td><td><code>oslang-0.1.4.vsix</code> (19,089 bytes)</td></tr><tr><td>SHA-256</td><td><code>80187bf28edd69265d2b7c2a1fcb5cd6aac166e58d7129deda16053360adaf25</code></td></tr><tr><td>Download URL</td><td><https://github.com/osb-foundation/oslang.vscode/releases/download/0.1.4/oslang-0.1.4.vsix></td></tr><tr><td>Release page</td><td><https://github.com/osb-foundation/oslang.vscode/releases/tag/0.1.4></td></tr></tbody>
+</table>
+
+<p>The asset name, size, and SHA-256 digest were verified against the GitHub Release API for tag <code>0.1.4</code> (release id <code>459660108</code>, state <code>uploaded</code>, not a draft, not a prerelease).</p>
+
+<h3 id="installation">Installation</h3>
+
+<ol>
+<li>Download <code>oslang-0.1.4.vsix</code> from the link above.</li>
+<li>Install it:</li>
+</ol>
+
+<p>   ```bash    # Visual Studio Code    code --install-extension oslang-0.1.4.vsix</p>
+
+<p>   # VSCodium    codium --install-extension oslang-0.1.4.vsix --user-data-dir <profile-dir>    ```</p>
+
+<ol>
+<li>Alternatively, in VS Code: Extensions view → <code>...</code> → "Install from VSIX..." → select the file.</li>
+</ol>
+
+<h3 id="updating">Updating</h3>
+
+<p>To update, download the newer VSIX from the <a href="https://github.com/osb-foundation/oslang.vscode/releases">release page</a> and install it over the existing extension (VS Code will prompt to replace), or uninstall and reinstall.</p>
+
+<h3 id="what-the-extension-provides">What the extension provides</h3>
+
+<p>Syntax highlighting, editor configuration, and context-aware IntelliSense for OSLANG 0.8:</p>
+<ul>
+<li>Static autocomplete (keywords, types, standard-library functions, namespaces, snippets).</li>
+<li>Context-aware, scope-aware completion (variables, parameters, functions).</li>
+<li>Dot-triggered member completion (String, Array, MATH, DATE, TIME).</li>
+<li>Function signature assistance.</li>
+</ul>
+
+<p>See the extension <a href="https://github.com/osb-foundation/oslang.vscode#readme">README</a> for full details.</p>
+
+<h2 id="download-state-summary">Download state summary</h2>
+
+<table>
+<thead><tr><th>Product</th><th>Version</th><th>Status</th><th>Link</th></tr></thead>
+<tbody><tr><td>OSLANG Interpreter/Runtime</td><td>0.8.0 (repo)</td><td>Not published</td><td>—</td></tr><tr><td>VS Code / VSCodium Extension</td><td>0.1.4</td><td>Published (verified)</td><td><a href="https://github.com/osb-foundation/oslang.vscode/releases/download/0.1.4/oslang-0.1.4.vsix">VSIX</a></td></tr></tbody>
+</table>
+
+<h2 id="maintenance">Maintenance</h2>
+
+<p>Download links and checksums are updated when the OSB Foundation publishes new official releases. This site does not host artifacts; it links to the official GitHub releases.</p>
+</article>
+  
+</main>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">OSLANG</span>
+      <span class="brand-name">OSLANG 0.8</span>
+    </div>
+    <p>OSLANG 0.8 — the scripting language for OSB (Operating System, made Basic).</p>
+    <nav class="footer-nav">
+      <a href="https://github.com/osb-foundation/osb.oslang">Source repository</a>
+      <a href="https://github.com/osb-foundation">OSB Foundation</a>
+      <a href="https://trello.com/b/uzVFZWqw/osb" target="_blank" rel="noopener">Public roadmap</a>
+    </nav>
+    <p class="copyright">&copy; OSB Foundation. OSLANG 0.8 documentation, MIT-licensed.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

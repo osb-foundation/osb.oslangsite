@@ -1,0 +1,502 @@
+{
+  "version": "0.8",
+  "pages": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "url": "docs/getting-started/introduction.html",
+      "summary": "What OSLANG is, its design influences, and its place in the OSB ecosystem.",
+      "content": "Introduction OSLANG is the scripting language for OSB (Operating System, made Basic) , a DOS-inspired operating system built from scratch. It is a complete, dynamically typed, interpreted programming language: a lexer, parser, compiler, and runtime. Programs are stored in .osl files and executed by the OSLANG interpreter, with FUNCTION MAIN() as the entry point. Design influences OSLANG draws design influence from: Euphoria — approachable, readable syntax and rapid development. BASIC — simple, line-oriented statements and an accessible programming model. Python — readability and a low barrier to entry. These are design influences , not claims of syntax or semantic compatibility with any of them. OSLANG is its own language, defined by the OSLANG 0.8 specification and its base version, OSLANG 0.73. What this version documents This site documents OSLANG 0.8 exclusively. OSLANG 0.8 is a breaking-change release whose primary goal is to formalize language-level object identity, equality by value category, closure semantics, and object lifetime . The intentional change in 0.8 is closure equality : closures now compare by identity, so a closure is equal to itself (reflexive) while distinct closures remain unequal. Previously closures compared as always unequal, including a closure compared with itself. Apart from that intentional change, 0.8 preserves the semantics of OSLANG 0.73. No new syntax, operators, or standard-library APIs are introduced in 0.8. The complete language core (statements, types, operators, functions, classes, standard library) comes from OSLANG 0.73 and earlier versions and is documented throughout this site. OSLANG and OSB OSLANG is a programming language. OSB is an operating system. They are related, separate projects: OSLANG scripts run on the OSB platform. Host capabilities are exposed through OSL. (standard library) and OSB. (host extension) APIs. See OSB Ecosystem for the relationship and links. Language versions Version Status Notes 0.8 Documented here Current documented target. Object identity, equality, closure semantics, lifetime. Breaking change (closure equality). 0.73 Base for 0.8 Keyboard KEYCODE enum, identifier resolution order, assignment shadowing. 0.1 → 0.72 Historical Earlier language versions; not part of this reference. Future language versions, if documented, will be explicitly versioned and will not be mixed into this 0.8 reference. See Version History ."
+    },
+    {
+      "id": "goals",
+      "title": "Design Goals and Programming Model",
+      "url": "docs/getting-started/goals.html",
+      "summary": "Documented design goals and the OSLANG programming model.",
+      "content": "Design Goals and Programming Model Documented design goals (OSLANG 0.8) OSLANG 0.8 formalizes the language-level memory semantics approved for the 0.8 release. Its documented goals are: Goal Description Source Object identity Managed objects (arrays, class instances, closures, enum sets) have logical identity independent of their physical memory representation. OSLANG 0.8 spec §2 Equality by value category Equality is determined by value category (identity vs. value equality). OSLANG 0.8 spec §3 Closure equality (breaking) Closures compare by identity; a closure equals itself; distinct closures remain unequal. OSLANG 0.8 spec §4 Closure capture semantics Captured primitives are copied; captured object references alias the same object. OSLANG 0.8 spec §5 Object lifetime Reachable objects remain valid; unreachable objects may be reclaimed at implementation-defined times. OSLANG 0.8 spec §7 Allocation failure deferred Out-of-memory behavior is unresolved; no catchable OOM guarantee. OSLANG 0.8 spec §8 Note: Physical heap allocation does not automatically confer language-level object identity. A value stored on the heap is not, by that fact alone, a managed object with identity semantics. Programming model OSLANG supports: Procedural programming — IF/WHILE/FOR/DO statements, FUNCTION declarations, PRINT / INPUT / CLEAR I/O. Object-oriented programming — classes, single inheritance, constructors, properties, methods, visibility ( PUBLIC / PRIVATE / PROTECTED ), implicit ME . Event-driven programming — EVENT / ON / RAISE (specified in 0.3). Functional-style closures — arrow functions ( =&gt; ) capture their enclosing scope. Key characteristics: Dynamically typed with type stability: once a variable holds a non- NULL value of a type, it keeps that type; NULL may be assigned until a real value arrives. Case-insensitive everywhere: keywords, identifiers, enum members, property names. Line-oriented: a statement ends at the end of the line; ; is not a statement terminator. Order-independent declarations: declarations are resolved after the full program is parsed. Entry point: FUNCTION MAIN() , optionally taking a single ARGS parameter. What is intentionally NOT in the language Per the specification's explicit non-goals, OSLANG 0.8 does not specify: GOTO / GOSUB , multiple inheritance, abstract or static classes, operator overloading, records, structs, dictionaries, FOR EACH over non-collections, reflection, async/await, threads, pointers, or arbitrary host interop. These omissions are documented so the boundary of the language is clear. Do not assume their presence."
+    },
+    {
+      "id": "prerequisites",
+      "title": "Prerequisites and Execution Environment",
+      "url": "docs/getting-started/prerequisites.html",
+      "summary": "How OSLANG programs are executed and what the 0.8 runtime status is.",
+      "content": "Prerequisites and Execution Environment What you need OSLANG 0.8 is a language specification plus implementations. As of this documentation: Source language: .osl text files, written in any text editor. Editor support: the OSLANG VS Code / VSCodium extension (v0.1.4) provides syntax highlighting and IntelliSense. Runtime: an OSLANG interpreter/runtime to execute .osl programs. Execution environment status Status: no official interpreter release has been published. The osb.oslang repository (version 0.8.0 , codename \"Olorun\") tracks the language implementation (lexer, parser, compiler, runtime, specs). However: OSLANG.EXE does not exist yet. .OSL dispatch is not implemented yet. The new engine is under phased delivery; the reference implementation ( reference/Osb.Lang ) is currently at version 0.72 and does not yet implement the 0.8 closure-equality behavior. See the Downloads page for the accurate availability state of the runtime and the editor extension. How a program executes Source is lexed into tokens (case-insensitive). The parser builds an AST; declarations are order-independent. Symbol discovery → type resolution → semantic validation → execution. FUNCTION MAIN() is the entry point and runs first. Running examples The examples in this site use actual OSLANG 0.8 syntax. Unless an example is explicitly labeled as executed and validated , treat it as illustrative — it has not necessarily been run against an interpreter, because no official runtime release is available yet. When a runtime becomes available, run a program with: OSLANG program.osl [arg1 arg2 ...] Command-line arguments arrive as the read-only ARGS array, exposed globally and as OSL.APP.ARGS ."
+    },
+    {
+      "id": "first-program",
+      "title": "First OSLANG Program",
+      "url": "docs/getting-started/first-program.html",
+      "summary": "A minimal OSLANG program, explained line by line.",
+      "content": "First OSLANG Program A minimal OSLANG program: FUNCTION MAIN() PRINT \"Hello, OSLANG 0.8 !\" END FUNCTION Line by line Line Meaning FUNCTION MAIN() Declares the entry-point function MAIN . Every OSLANG program needs one. PRINT \"Hello, OSLANG 0.8!\" Prints the string to the console. PRINT adds a trailing newline. END FUNCTION Ends the function declaration. Key points FUNCTION MAIN() is required as the entry point. Strings use double quotes: \"...\" . Statements end at the end of the line — no semicolons. Keywords are case-insensitive: print , Print , and PRINT are the same token. A slightly larger example (variables + types) FUNCTION MAIN() VAR count = 5 VAR name = \"Ada\" PRINT name + \" has \" + count + \" apples.\" END FUNCTION This program: Declares a local variable count holding a NUMBER . Declares a local variable name holding a STRING . Concatenates and prints the result. Validation status: illustrative. These examples use valid OSLANG 0.8 syntax consistent with the grammar, but they have not been executed against an official 0.8 runtime because no official interpreter release is published yet."
+    },
+    {
+      "id": "running-examples",
+      "title": "Running and Understanding Examples",
+      "url": "docs/getting-started/running-examples.html",
+      "summary": "How to run examples and interpret their expected output.",
+      "content": "Running and Understanding Examples Example labeling convention Every code example in this documentation carries one of two labels: Executed and validated — run against an interpreter and the output confirmed. As of this writing, no examples carry this label because no official OSLANG 0.8 interpreter release is available. Illustrative — uses valid OSLANG 0.8 syntax consistent with the official grammar and documented APIs, but has not been executed. This is the default label for all examples here. Never assume an example was executed unless it is explicitly labeled as executed. Where examples come from Examples are drawn from, or consistent with: osb.oslang/samples/seed/ — hello.osl , class_demo.osl , simple.osl , enum_demo.osl , trycatch.osl , phase0/1/2.osl . osb.oslang/samples/03-MultiFile/ — Main.osl , Math.osl , Person.osl . osb.oslang/tests/conformance/ — the conformance corpus organized by topic (lexical, control flow, variables, functions, OOP, arrays, strings, error handling, standard library). Sample programs that ship with the repository (for reference, not all runnable today): Sample Content samples/seed/hello.osl USING OSL.CONSOLE + PRINT greeting samples/seed/class_demo.osl CLASS Animal / CLASS Dog : Animal , constructors, methods samples/seed/trycatch.osl TRY / CATCH error handling samples/seed/enum_demo.osl ENUM declaration and usage samples/03-MultiFile/Main.osl Multi-file program with USING Understanding example output Where an example's expected output is shown, it is derived from the language semantics in the specification, not from an executed run. Treat it as the specified behavior , subject to confirmation once a compliant runtime exists. Conformance tests The repository maintains a conformance corpus under tests/conformance/ , with .osl source files plus .out / .in expected-output files and tags. These are the authoritative behavioral reference for implementations, not a substitute for the specification."
+    },
+    {
+      "id": "source-files",
+      "title": "Source Files",
+      "url": "docs/language-fundamentals/source-files.html",
+      "summary": "File extension, entry point, and program structure.",
+      "content": "Source Files File extension OSLANG source files use the .osl extension. The editor extension (v0.1.4) associates .osl with the oslang language id (scope source.oslang ). Entry point Every OSLANG program defines an entry point: FUNCTION MAIN() PRINT \"Hello\" END FUNCTION FUNCTION MAIN() may take zero parameters or a single ARGS parameter: FUNCTION MAIN( ARGS ) PRINT \"Argument count: \" + COUNT ( ARGS ) END FUNCTION Program structure A program is a sequence of declarations (functions, classes, enums, globals). Declarations are order-independent : the compiler performs lexing → parsing → symbol discovery → type resolution → semantic validation → execution, so a function can call another defined later in the same file. Modules USING ModuleName imports a library module or another source file and must appear before any declaration. Circular imports are rejected; unknown modules are an error. Source: OSLANG-SPEC.md §2, §10"
+    },
+    {
+      "id": "lexical-structure",
+      "title": "Lexical Structure",
+      "url": "docs/language-fundamentals/lexical-structure.html",
+      "summary": "Case sensitivity, line orientation, statement termination, comments.",
+      "content": "Lexical Structure Case sensitivity OSLANG is case-insensitive everywhere : keywords, identifiers, enum members, and property names. PRINT \"hi\" Print \"hi\" print \"hi\" These are identical tokens. Line orientation A statement ends at the end of the line. ; is not a statement terminator. VAR x = 10 VAR y = 20 Both statements above are complete; no semicolon is needed. Comments Two comment forms exist (0.1): REM ... — a remark occupying a line. ' ... — an apostrophe comment. In 0.1 a comment occupies a whole line; implementations also accept a trailing comment after a statement. VAR x = 10 \"hl-comment\" >' this is a trailing comment \"hl-comment\" >REM this is a full-line comment Source: OSLANG-SPEC.md §2"
+    },
+    {
+      "id": "comments",
+      "title": "Comments",
+      "url": "docs/language-fundamentals/comments.html",
+      "summary": "REM and apostrophe comment forms.",
+      "content": "Comments Forms Form Since Description REM text 0.1 Full-line remark. ' text 0.1 Apostrophe comment; full-line or trailing. Usage \"hl-comment\" >REM Calculate the total VAR total = 10 + 20 \"hl-comment\" >' add the two values PRINT total Notes In 0.1 a comment occupies a whole line; both implementations also accept a trailing comment after a statement. Comments are ignored by the compiler and do not affect program behavior. Source: OSLANG-SPEC.md §2"
+    },
+    {
+      "id": "identifiers",
+      "title": "Identifiers",
+      "url": "docs/language-fundamentals/identifiers.html",
+      "summary": "Identifier naming, case-insensitivity, keywords used as names, reserved block keywords.",
+      "content": "Identifiers Naming Identifiers name variables, functions, classes, enums, properties, and parameters. OSLANG is case-insensitive, so Name , NAME , and name refer to the same identifier. Keywords used as names OSLANG keywords are ordinary words in the source, so a keyword may be used as a name in most positions: As a member: arr.CLEAR() , obj.SHOW() , POINT.STEP . As a declaration name: CLASS BASE , FUNCTION PRINT() . As a variable: STEP = 2 inside a constructor assigns a field called STEP . Reserved block keywords The block-structure keywords are reserved because they delimit blocks and must stay reserved: END , ELSE , ELIF , THEN , CASE , DEFAULT , CATCH . Identifier resolution order (0.73) When a bare identifier is read, OSLANG resolves it in this order (first match wins): Current local scope (locals and parameters) Current class properties (implicit ME ) Global variables Enum types Functions Classes and interfaces Explicit references such as ME.NAME bypass this implicit search. Because the order is total, ordinary name collisions never raise an ambiguous-reference error — the higher-priority scope simply wins. Source: OSLANG-SPEC.md §2.1, §4; OSLANG-0.73-SPEC.md §11–21"
+    },
+    {
+      "id": "keywords",
+      "title": "Keywords",
+      "url": "docs/language-fundamentals/keywords.html",
+      "summary": "Complete keyword set with the version that introduced each.",
+      "content": "Keywords The complete keyword set, with the version that introduced each: Group Keywords Control flow (0.1) IF THEN ELIF ELSE END FOR TO STEP WHILE DO BREAK CONTINUE Declarations (0.1/0.2) FUNCTION END FUNCTION VAR GLOBAL RETURN CLASS END CLASS CONSTRUCTOR PUBLIC PRIVATE PROTECTED ME NEW Values (0.1) TRUE FALSE NULL Operators (0.1/0.51) AND OR NOT MOD Built-ins (0.1) PRINT INPUT CLEAR STR NUMBER BOOL SQRT ABS POW FLOOR CEIL COUNT TYPEOF Modules (0.3/0.6) USING Statements (0.3/0.61) SWITCH CASE DEFAULT Objects (0.3) EVENT ON END ON RAISE VIRTUAL OVERRIDE EXTENDS THIS Types (0.61) ENUM END ENUM Output (0.51) SHOW Interfaces (0.2) INTERFACE END INTERFACE Notes SQRT / ABS / POW / FLOOR / CEIL were removed as global functions in 0.4 in favor of MATH.* ; the keywords remain listed for history only. Keywords are words, not reserved identifiers — except the block-structure keywords END , ELSE , ELIF , THEN , CASE , DEFAULT , CATCH , which must stay reserved. Source: OSLANG-SPEC.md §2.1"
+    },
+    {
+      "id": "literals",
+      "title": "Literals",
+      "url": "docs/language-fundamentals/literals.html",
+      "summary": "NULL, TRUE, FALSE, NUMBER, STRING literals.",
+      "content": "Literals Literal forms Literal Form Type Since NULL NULL NULL 0.1 Boolean TRUE / FALSE BOOLEAN 0.1 Number 42 , 3.14 , -7 NUMBER 0.1 String \"hello\" , '...' STRING 0.1 Numbers OSLANG has one numeric type ( NUMBER ). Integer syntax is allowed; the underlying representation is floating point where the host needs it. VAR x = 10 VAR y = 3.14 VAR z = - 7 Strings String literals use double quotes. See Strings and Escaping for escapes, multiline strings, and interpolation. Booleans and NULL TRUE and FALSE are boolean literals. NULL represents the absence of a value and is assignable to any type. Source: OSLANG-SPEC.md §3"
+    },
+    {
+      "id": "strings-escaping",
+      "title": "Strings and Escaping",
+      "url": "docs/language-fundamentals/strings-escaping.html",
+      "summary": "String literals, escapes \\n \\t \\\\, multiline triple-quoted strings, interpolation ${}.",
+      "content": "Strings and Escaping String literals Strings are Unicode text enclosed in double quotes. VAR greeting = \"Hello, world\" Escapes (0.61) Escape Meaning \\n Newline \\t Tab \\\\ Literal backslash An unknown escape is invalid. Multiline strings (0.61) Triple quotes span multiple lines, with common indentation stripped: VAR poem = \"\" \" First line Second line Third line \"\" \" Interpolation (0.61) Embed expressions inside strings with ${...} : VAR name = \"Ada\" VAR age = 30 PRINT \"x = ${name} is ${age} years old\" Expressions and method calls are allowed inside interpolation holes. Escape a literal ${ as \\${ . Interpolation works inside multiline strings too. Source: OSLANG-SPEC.md §13; OSLANG-0.61-SPEC.md"
+    },
+    {
+      "id": "declarations",
+      "title": "Declarations",
+      "url": "docs/language-fundamentals/declarations.html",
+      "summary": "VAR, GLOBAL, FUNCTION, CLASS, CONSTRUCTOR declarations; order independence.",
+      "content": "Declarations Declaration forms Form Since Purpose VAR name 0.1 Declares a local variable. GLOBAL name 0.1 Declares a global variable. FUNCTION name(...) 0.1 Declares a function. END FUNCTION 0.1 Ends a function declaration. CLASS name 0.2 Declares a class. END CLASS 0.2 / 0.3 Ends a class declaration. CONSTRUCTOR(...) 0.2 Declares a class constructor. ENUM name 0.61 Declares an enum type. END ENUM 0.61 Ends an enum declaration. Order independence Declarations are order-independent within a module (0.3). The pipeline is: lexing → parsing → symbol discovery → type resolution → semantic validation → execution. A function may call a function defined later in the same file. Functions and classes Functions and classes are covered in detail in Functions and Scope and Object-Oriented Programming . Source: OSLANG-SPEC.md §4, §7, §8, §9"
+    },
+    {
+      "id": "variables-constants",
+      "title": "Variables and Constants",
+      "url": "docs/language-fundamentals/variables-constants.html",
+      "summary": "Local and global variables, type stability, NULL assignment.",
+      "content": "Variables and Constants Declaration VAR name declares a local variable (0.1). GLOBAL name declares a global variable (0.1). FUNCTION MAIN() VAR local = 10 \"hl-comment\" >' local variable GLOBAL appName = \"OSLANG\" \"hl-comment\" >' global variable END FUNCTION Type stability (0.1) Once a variable holds a non- NULL value of a type, it keeps that type. NULL may be assigned to it until a real value arrives. Constants OSLANG 0.8 does not define a dedicated constant declaration. NULL , TRUE , FALSE , and enum members are the language's constant-like values. There is no CONST keyword. Scope Local variables have the highest identifier-resolution priority. See Scope Rules for the full resolution order. Source: OSLANG-SPEC.md §4"
+    },
+    {
+      "id": "primitive-types",
+      "title": "Primitive Types",
+      "url": "docs/language-fundamentals/primitive-types.html",
+      "summary": "NULL, NUMBER, STRING, BOOLEAN, DATE, TIME.",
+      "content": "Primitive Types Type Since Description NULL 0.1 The absence of a value. Assignable to any type. NUMBER 0.1 One numeric type (floating point where the host needs it; integer syntax allowed). STRING 0.1 Unicode text. BOOLEAN 0.1 TRUE / FALSE . Notes DATETIME is deliberately not a primitive: it is the structural array [DATE, TIME] , so TYPEOF(Datetime) is ARRAY (0.5). TYPEOF(value) returns the runtime type name; for a class instance it returns the class name, for an enum the enum name (0.51, 0.61). Source: OSLANG-SPEC.md §3"
+    },
+    {
+      "id": "composite-types",
+      "title": "Composite Types",
+      "url": "docs/language-fundamentals/composite-types.html",
+      "summary": "ARRAY, OBJECT (class instance), ENUM, KeyEvent, SIZE, CURSOR, enum sets.",
+      "content": "Composite Types Type Since Description ARRAY 0.1 Homogeneous ( ARRAY&lt;STRING&gt; ). Nested arrays allowed from 0.51. OBJECT 0.2 Class instance. ENUM 0.61 Value with NAME() / VALUE() / TOSTRING() . Numeric or string members. DATE 0.5 Calendar date ( YEAR / MONTH / DAY ). TIME 0.5 Time of day. Key event 0.7 Object with KEY , CHAR , CTRL , ALT , SHIFT . SIZE , CURSOR 0.7 Returned by OSL.CONSOLE.SIZE() / GETCURSOR() . Enum sets (0.61) Enum values combine with \\| into an enum set : Permissions = PERMISSION.READ | PERMISSION.WRITE Enum sets are immutable and offer CONTAINS() , COUNT() , FOREACH() . KeyEvent KeyEvent is a special opaque value with KEY (enum KEYCODE ), CHAR (printable character or NULL ), CTRL , ALT , SHIFT . It is not automatically a managed language object merely because the current implementation uses a heap reference. Source: OSLANG-SPEC.md §3, §9"
+    },
+    {
+      "id": "type-rules-conversions",
+      "title": "Type Rules and Conversions",
+      "url": "docs/language-fundamentals/type-rules-conversions.html",
+      "summary": "Type stability, TYPEOF, STR/NUMBER/BOOL conversions.",
+      "content": "Type Rules and Conversions Type stability Once a variable holds a non- NULL value of a type, it keeps that type; NULL may be assigned until a real value arrives (0.1). TYPEOF TYPEOF(value) returns the runtime type name: For a class instance, returns the class name. For an enum, returns the enum name (0.51, 0.61). Conversions Conversion Since Notes STR(value) 0.1 Convert to STRING. NUMBER(value) 0.1 Convert to NUMBER. BOOL(value) 0.1 Convert to BOOLEAN. SQRT / ABS / POW / FLOOR / CEIL were removed as global functions in 0.4 in favor of MATH.* . Source: OSLANG-SPEC.md §3, §5, §12"
+    },
+    {
+      "id": "expressions",
+      "title": "Expressions",
+      "url": "docs/expressions-operators/expressions.html",
+      "summary": "What constitutes an expression in OSLANG.",
+      "content": "Expressions An expression is a combination of literals, variables, operators, and function calls that produces a value. OSLANG expressions include: Literals ( 42 , \"hi\" , TRUE , NULL ) Variable references Arithmetic ( + - / % MOD * ) Comparison ( = &lt;&gt; &lt; &lt;= &gt; &gt;= ) Logical ( AND OR NOT ) Assignment ( = , += ) Method calls ( \"abc\".TOUPPER() ) Function calls ( ADD(1, 2) ) Arrow functions ( X =&gt; X * 2 ) A named function is a first-class value and can be passed as a callback argument of collection methods (0.4); anonymous functions were explicitly out of scope. Source: OSLANG-SPEC.md §5"
+    },
+    {
+      "id": "arithmetic-operators",
+      "title": "Arithmetic Operators",
+      "url": "docs/expressions-operators/arithmetic-operators.html",
+      "summary": "+ - * / % MOD ** and unary -.",
+      "content": "Arithmetic Operators Operator Meaning Since Notes + Addition / string concatenation 0.1 + also concatenates strings. - Subtraction / unary negation 0.1 Unary - has precedence level 2. * Multiplication 0.1 / Division 0.1 % Remainder 0.1 MOD Modulo 0.1/0.51 ** Power 0.51 Right-associative, above * / . Examples VAR a = 10 + 5 \"hl-comment\" >' 15 VAR b = 2 ** 3 \"hl-comment\" >' 8 VAR c = 10 MOD 3 \"hl-comment\" >' 1 VAR s = \"Hi \" + \"there\" \"hl-comment\" >' \"Hi there\" + on two strings performs concatenation. Source: OSLANG-SPEC.md §5"
+    },
+    {
+      "id": "comparison-operators",
+      "title": "Comparison Operators",
+      "url": "docs/expressions-operators/comparison-operators.html",
+      "summary": "= <> < <= > >=; DATE/TIME chronological comparison.",
+      "content": "Comparison Operators Operator Meaning Since Notes = Equality comparison 0.1 Not assignment in expression context. &lt;&gt; Inequality 0.1 &lt; Less than 0.1 &lt;= Less than or equal 0.1 &gt; Greater than 0.1 &gt;= Greater than or equal 0.1 Equality semantics (0.8) Equality is determined by value category : Value category Equality NULL Equal only to NULL Boolean Value equality Number Value equality String Content equality Enum Enum type and member equality Array Object identity Class instance Object identity EnumSet Object identity Closure Object identity (0.8 breaking change) KeyEvent Preserved special-value behavior Source: OSLANG-SPEC.md §5; OSLANG-0.8-SPEC.md §3–4 DATE/TIME comparison DATE and TIME values compare chronologically (0.5). Examples IF age = 18 THEN PRINT \"Adult\" IF name &lt;&gt; \"Ada\" THEN PRINT \"Not Ada\" IF date1 &lt;= date2 THEN PRINT \"Earlier or same day\" = and &lt;&gt; are equality comparisons; assignment in expression context uses = only as a statement."
+    },
+    {
+      "id": "logical-operators",
+      "title": "Logical Operators",
+      "url": "docs/expressions-operators/logical-operators.html",
+      "summary": "AND OR NOT; short-circuit evaluation.",
+      "content": "Logical Operators Operator Meaning Since Notes AND Logical AND 0.1 Short-circuit. OR Logical OR 0.1 Short-circuit. NOT Logical NOT 0.1 Unary. Short-circuit evaluation AND and OR short-circuit: the right operand is not evaluated when the result is already determined. Examples IF age &gt;= 18 AND hasID THEN PRINT \"Allowed\" IF key.CTRL AND key.KEY = KEYCODE.S THEN SAVE() IF NOT loggedIn THEN PRINT \"Please log in\" | is the enum combination operator , not logical OR. Logical OR remains OR . Source: OSLANG-SPEC.md §5"
+    },
+    {
+      "id": "assignment",
+      "title": "Assignment",
+      "url": "docs/expressions-operators/assignment.html",
+      "summary": "= and +=; bare-identifier assignment shadowing (0.73).",
+      "content": "Assignment Operators Operator Meaning Since Notes = Assignment (statement) / equality (expression) 0.1 Context determines meaning. += Compound assignment (add and assign) 0.51 The only compound assignment. Bare-identifier assignment shadowing (0.73) Assigning to a bare identifier inside a method follows the same resolution order as reading. If a local variable or parameter exists with that name, the assignment updates the local/parameter; otherwise it falls through to the class property. CLASS PERSON PUBLIC Name FUNCTION SETNAME(Name) Name = Name.TRIM() \"hl-comment\" >' updates the parameter, not ME.Name \"hl-comment\" >' To update the property: ME.Name = Name.TRIM() END FUNCTION END CLASS Examples VAR x = 10 x = x + 1 \"hl-comment\" >' 11 x += 5 \"hl-comment\" >' 16 Source: OSLANG-SPEC.md §5; OSLANG-0.73-SPEC.md §20"
+    },
+    {
+      "id": "operator-precedence",
+      "title": "Operator Precedence",
+      "url": "docs/expressions-operators/operator-precedence.html",
+      "summary": "Full precedence table, highest to lowest.",
+      "content": "Operator Precedence Precedence, highest first (0.51 pins the relative order of the 0.51 additions): Precedence Operators Notes 1 ** Power, right-associative, above * / . 2 unary - NOT 3 * / % MOD 4 + - Also string concatenation. 5 &lt; &lt;= &gt; &gt;= DATE / TIME compare chronologically (0.5). 6 = &lt;&gt; Equality comparison. 7 AND Short-circuit. 8 OR Short-circuit. 9 postfix ++ -- Postfix only; prefix form is invalid. 10 = (assignment), += += is the only compound assignment. Additional notes \\| combines enum values into an enum set (0.61). It is not logical OR and never applies to booleans. =&gt; introduces an arrow function (0.51). Method chaining works on any expression returning a value: \"abc\".TOUPPER().TRIM() . Use parentheses to make grouping explicit when precedence is unclear. Source: OSLANG-SPEC.md §5"
+    },
+    {
+      "id": "evaluation-rules",
+      "title": "Evaluation Rules",
+      "url": "docs/expressions-operators/evaluation-rules.html",
+      "summary": "Short-circuit AND/OR, method chaining, first-class named functions.",
+      "content": "Evaluation Rules Short-circuit AND/OR AND and OR evaluate left to right and stop as soon as the result is determined. Method chaining Method chaining works on any expression returning a value: \"abc\" .TOUPPER().TRIM() First-class named functions A named function is a first-class value and can be passed as the callback argument of collection methods (0.4). Anonymous functions were explicitly out of scope; arrow functions (0.51) are the inline alternative. Arrow functions Arrow functions (0.51): X =&gt; X * 2 , (A, B) =&gt; A + B , X =&gt; ... END for a block body. Arrow functions capture their enclosing scope (closures). Evaluation order OSLANG does not specify a general left-to-right evaluation order for all operands beyond short-circuit AND / OR . Do not write programs that depend on operand evaluation order beyond what the specification guarantees. Source: OSLANG-SPEC.md §5"
+    },
+    {
+      "id": "statement-structure",
+      "title": "Statement Structure",
+      "url": "docs/statements-control-flow/statement-structure.html",
+      "summary": "Line-oriented statements; END terminates blocks.",
+      "content": "Statement Structure Line-oriented statements OSLANG is line-oriented: a statement ends at the end of the line. ; is not a statement terminator. PRINT \"first\" PRINT \"second\" Block termination Blocks are terminated with END (and the more specific END FUNCTION , END CLASS , END ENUM , END ON in later versions). The block-structure keywords END , ELSE , ELIF , THEN , CASE , DEFAULT , CATCH are reserved. Statement types OSLANG 0.8 supports these statement categories: Output: PRINT , SHOW , CLEAR Input: INPUT Declarations: VAR , GLOBAL , FUNCTION , CLASS , ENUM Control flow: IF , WHILE , DO , FOR , SWITCH , BREAK , CONTINUE , RETURN Error handling: TRY , CATCH Modules: USING Events: EVENT , ON , RAISE Source: OSLANG-SPEC.md §2, §6"
+    },
+    {
+      "id": "conditional-statements",
+      "title": "Conditional Statements",
+      "url": "docs/statements-control-flow/conditional-statements.html",
+      "summary": "IF THEN ELIF ELSE END.",
+      "content": "Conditional Statements IF / THEN / ELIF / ELSE / END IF score &gt;= 90 THEN PRINT \"A\" ELIF score &gt;= 80 THEN PRINT \"B\" ELSE PRINT \"C or below\" END IF begins a conditional block. THEN introduces the consequence. ELIF chains additional conditions. ELSE is the fallback. END terminates the block. SWITCH / CASE / DEFAULT (statement form, 0.3) SWITCH day CASE 1 PRINT \"Monday\" CASE 2 PRINT \"Tuesday\" DEFAULT PRINT \"Other day\" END First match only; no fall-through . BREAK exits the SWITCH (0.61). SWITCH is also available as an expression: CASE1 =&gt; \"Monday\" (0.3). Examples IF Key.KEY = KEYCODE.ESC THEN EXIT () END IF Key.CTRL AND Key.KEY = KEYCODE.S THEN SAVE() END Source: OSLANG-SPEC.md §6"
+    },
+    {
+      "id": "loops",
+      "title": "Loops",
+      "url": "docs/statements-control-flow/loops.html",
+      "summary": "WHILE, DO WHILE (post-test), FOR TO STEP, FOR IN (0.62).",
+      "content": "Loops WHILE (pre-test) VAR i = 0 WHILE i &lt; 5 PRINT i i = i + 1 END DO / WHILE (post-test) DO PRINT \"runs at least once\" WHILE condition END FOR / TO / STEP FOR i = 1 TO 10 PRINT i END FOR i = 1 TO 10 STEP 2 PRINT i \"hl-comment\" >' 1 , 3 , 5 , 7 , 9 END Bounds are inclusive. STEP is optional (defaults to 1). FOR / IN (0.62) FOR Item IN Collection PRINT Item END Iterates over any collection. Examples VAR sum = 0 FOR i = 1 TO 100 sum = sum + i END PRINT sum \"hl-comment\" >' 5050 Source: OSLANG-SPEC.md §6"
+    },
+    {
+      "id": "flow-control-statements",
+      "title": "Flow-Control Statements",
+      "url": "docs/statements-control-flow/flow-control-statements.html",
+      "summary": "BREAK, CONTINUE, RETURN, SWITCH CASE DEFAULT (statement and expression form).",
+      "content": "Flow-Control Statements BREAK / CONTINUE (0.1) BREAK exits the nearest enclosing loop. From 0.61, BREAK also exits SWITCH . CONTINUE skips to the next iteration of the nearest enclosing loop. FOR i = 1 TO 10 IF i = 5 THEN BREAK PRINT i END RETURN (0.1) Returns from a function or method: FUNCTION Add(A, B) RETURN A + B END FUNCTION EXIT (0.7) EXIT(Code) ends the program with the given exit code. TRY / CATCH (0.1) TRY \"hl-comment\" >' risky operation CATCH ERR PRINT ERR \"hl-comment\" >' ERR holds the error message END Four error categories are distinguished (lexical, syntax, semantic, runtime). TRY ... CATCH catches runtime errors; ERR carries the message. Summary table Statement Since Purpose BREAK 0.1 Exit loop; from 0.61 also exit SWITCH . CONTINUE 0.1 Next loop iteration. RETURN 0.1 Return from a function/method. EXIT 0.7 End the program. TRY / CATCH 0.1 Catch runtime errors. Source: OSLANG-SPEC.md §6"
+    },
+    {
+      "id": "program-organization",
+      "title": "Program Organization",
+      "url": "docs/statements-control-flow/program-organization.html",
+      "summary": "USING multi-file modules, declaration order independence, EVENT/ON/RAISE.",
+      "content": "Program Organization Modules (USING) USING ModuleName imports a library module or another source file. It must appear before any declaration. Circular imports are rejected; unknown modules are an error. Modules are cached by canonical path. USING OSL.CONSOLE USING OSL.FILE Declaration order independence (0.3) Declarations are order-independent within a module. The pipeline is: lexing → parsing → symbol discovery → type resolution → semantic validation → execution. A function can reference a function defined later. Namespaces Language core: no prefix (keywords, statements, types). Standard library: OSL.* (console, files, math, dates, JSON, etc.). Host extensions: OSB.* (host-specific infrastructure such as OSB.NET ). Users cannot define names inside the reserved OSL and OSB namespaces. Source: OSLANG-SPEC.md §10 Events (0.3) EVENT Name declares an event, ON Name ... END ON declares a handler block, and RAISE Name raises an event. Events are specified once in 0.3 and never revisited; whether they are required for 0.73 is not stated by any version. Treat event support as implementation-dependent. Source: OSLANG-SPEC.md §6, §10"
+    },
+    {
+      "id": "function-declarations",
+      "title": "Function Declarations",
+      "url": "docs/functions-scope/function-declarations.html",
+      "summary": "FUNCTION / END FUNCTION, parameters, recursion, overloading (0.3).",
+      "content": "Function Declarations Syntax FUNCTION Add(A, B) RETURN A + B END FUNCTION FUNCTION name(params) opens the declaration. END FUNCTION closes it. RETURN value returns a value. Parameters are passed by value Parameters are passed by value; recursion is allowed. Overloading (0.3) Same name, different signature; an ambiguous call is a compile error. Entry point FUNCTION MAIN() is the entry point. It may take zero parameters or a single ARGS parameter: FUNCTION MAIN( ARGS ) PRINT \"Arguments: \" + JOIN( ARGS , \", \" ) END FUNCTION Calling A function may be called bare ( Add(1, 2) ) or with OSL. /class qualification. Source: OSLANG-SPEC.md §7"
+    },
+    {
+      "id": "parameters",
+      "title": "Parameters",
+      "url": "docs/functions-scope/parameters.html",
+      "summary": "Pass-by-value, MAIN ARGS parameter, default parameter values.",
+      "content": "Parameters Passing Parameters are passed by value . MAIN ARGS FUNCTION MAIN() may take a single ARGS parameter. Command-line arguments arrive as the read-only ARGS array, exposed globally and as OSL.APP.ARGS (0.41/0.7). FUNCTION MAIN( ARGS ) PRINT \"Hello \" + ARGS [ 0 ] END FUNCTION Default parameter values Default parameter values are supported by the reference implementation (host) but are not specified in any language version. Treat them as implementation-dependent. Parameters vs. properties (0.73) Inside a method, a parameter takes precedence over a class property of the same name. To update the property, use explicit ME. : CLASS PERSON PUBLIC Name FUNCTION SETNAME(Name) Name = Name.TRIM() \"hl-comment\" >' updates the parameter ME.Name = Name \"hl-comment\" >' updates the property END FUNCTION END CLASS Source: OSLANG-SPEC.md §4, §7; OSLANG-0.73-SPEC.md §13"
+    },
+    {
+      "id": "return-values",
+      "title": "Return Values",
+      "url": "docs/functions-scope/return-values.html",
+      "summary": "RETURN statement and function return values.",
+      "content": "Return Values RETURN RETURN value returns a value from a function or method: FUNCTION Add(A, B) RETURN A + B END FUNCTION A function may return any value type, including NULL , objects, and closures. Closure return values Because closures are first-class values, a function can return a closure: FUNCTION MakeAdder(X) RETURN Y =&gt; X + Y END FUNCTION Closure capture semantics apply (see Closures ). Source RETURN (0.1); closure support (0.51); closure equality (0.8). Source: OSLANG-SPEC.md §5, §7"
+    },
+    {
+      "id": "scope-rules",
+      "title": "Scope Rules",
+      "url": "docs/functions-scope/scope-rules.html",
+      "summary": "Identifier resolution order: local → class → globals → enums → functions → classes.",
+      "content": "Scope Rules Identifier resolution order (0.73) When a bare identifier is read, OSLANG resolves it in this order (first match wins): Current local scope (locals and parameters) Current class properties (implicit ME ) Global variables Enum types Functions Classes and interfaces Explicit references such as ME.NAME bypass the implicit search. Assignment follows the same order (0.73) Assigning to a bare identifier inside a method follows the same order. Age = Age + 1 inside a method with a parameter Age increments the parameter; use ME.Age = Age + 1 to touch the property. Deterministic Because the resolution order is total, ordinary name collisions never raise an ambiguous-reference error — the higher-priority scope simply wins. Diagram Identifier │ ▼ Current local scope? ──YES──▶ RETURN │ NO ▼ Parameter? ──YES──▶ RETURN │ NO ▼ Current class? ──YES──▶ RETURN │ NO ▼ Global? ──YES──▶ RETURN │ NO ▼ Enum type? ──YES──▶ RETURN │ NO ▼ Function? ──YES──▶ RETURN │ NO ▼ Class/Interface? ──YES──▶ RETURN │ NO ▼ ERROR Source: OSLANG-SPEC.md §4; OSLANG-0.73-SPEC.md §11–21, §34"
+    },
+    {
+      "id": "local-variables",
+      "title": "Local Variables",
+      "url": "docs/functions-scope/local-variables.html",
+      "summary": "VAR locals, shadowing of class properties by locals/parameters.",
+      "content": "Local Variables Declaration VAR name declares a local variable (0.1): FUNCTION MAIN() VAR count = 10 VAR name = \"Ada\" END FUNCTION Priority Local variables have the highest identifier-resolution priority. A local shadows a class property, global, enum type, function, and class of the same name. Shadowing (0.73) Inside a class method, a local variable or parameter shadows a class property of the same name: CLASS PERSON PUBLIC Name FUNCTION SET(Name) VAR Name = \"local\" \"hl-comment\" >' shadows ME.Name PRINT Name \"hl-comment\" >' prints \"local\" PRINT ME.Name \"hl-comment\" >' prints the property END FUNCTION END CLASS Lifetime Locals exist for the duration of the function/method invocation. Captured values remain usable after the original scope exits (closure capture, 0.8). Source: OSLANG-SPEC.md §4; OSLANG-0.73-SPEC.md §12, §20; OSLANG-0.8-SPEC.md §5"
+    },
+    {
+      "id": "nested-functions",
+      "title": "Nested Functions",
+      "url": "docs/functions-scope/nested-functions.html",
+      "summary": "Arrow functions and closures; recursive function declarations supported.",
+      "content": "Nested Functions Status OSLANG does not specify nested function declarations (functions declared inside other functions). Functions are declared at module level. Arrow functions Arrow functions (0.51) can be assigned to variables and returned from functions: FUNCTION MakeAdder(X) RETURN Y =&gt; X + Y END FUNCTION This creates a closure, not a nested named function. Recursion Recursive function declarations are supported (0.8 closure capture semantics confirm recursion support). Source Arrow functions (0.51); recursion (0.8). Nested named functions: not specified. Source: OSLANG-SPEC.md §5, §7; OSLANG-0.8-SPEC.md §5"
+    },
+    {
+      "id": "closures",
+      "title": "Closures and Capture Semantics",
+      "url": "docs/functions-scope/closures.html",
+      "summary": "Closure capture: copied primitives, aliased object references, environment sharing.",
+      "content": "Closures and Capture Semantics Arrow functions create closures Arrow functions (0.51) capture their enclosing scope: FUNCTION MakeAdder(X) RETURN Y =&gt; X + Y END FUNCTION VAR add5 = MakeAdder( 5 ) PRINT add5( 3 ) \"hl-comment\" >' 8 Closure capture semantics (0.8, preserved from 0.51) Rule Meaning Captured primitives Copied into the closure environment. Captured object references Preserve identity; alias the same object. Shared environment Multiple closures share an environment only when given the same capture array. Same lexical scope Closures created in the same scope must not be assumed to share a mutable environment. Outliving scope Captured values remain usable after the original scope exits. Recursion Recursive function declarations remain supported. Note: Do not generalize beyond the available characterization evidence. Closure equality (0.8 breaking change) Closures compare by object identity: A closure equals itself (reflexive — new in 0.8). Distinct closures are unequal, even with identical bodies and captured values. Previous behavior (before 0.8): closures always compared unequal, including a closure compared with itself. Important: Current implementations do not yet implement identity-based closure equality. Implementation work is required to bring runtimes into compliance. Document the behavior as specified; do not assume it is implemented. Source: OSLANG-0.8-SPEC.md §4–5; OSLANG-SPEC.md §5, §17"
+    },
+    {
+      "id": "objects-classes",
+      "title": "Objects and Classes",
+      "url": "docs/object-oriented/objects-classes.html",
+      "summary": "CLASS, OBJECT type, fields, single inheritance.",
+      "content": "Objects and Classes Class declaration CLASS PERSON PUBLIC Name CONSTRUCTOR (n) ME.Name = n END CONSTRUCTOR FUNCTION Greet() PRINT \"Hello \" + ME.Name END FUNCTION END CLASS CLASS name declares a class. Fields default to PUBLIC ; PUBLIC / PRIVATE / PROTECTED apply to fields and methods. CONSTRUCTOR runs when the object is created with NEW . Object type A class instance has type OBJECT ; TYPEOF(instance) returns the class name. Objects are managed objects Class instances are managed objects with logical identity (0.8). Two distinct instances are unequal even if their fields match; equality is by object identity. What is NOT supported Per the specification's explicit non-goals: multiple class inheritance, abstract classes, static members/classes, custom property getters/setters, reflection. Source: OSLANG-SPEC.md §3, §8, §15, §17"
+    },
+    {
+      "id": "properties-methods",
+      "title": "Properties and Methods",
+      "url": "docs/object-oriented/properties-methods.html",
+      "summary": "PUBLIC/PRIVATE/PROTECTED fields and methods, method chaining, primitive methods.",
+      "content": "Properties and Methods Fields (properties) CLASS PERSON PUBLIC Name PRIVATE Age END CLASS Modifier Reachable from PUBLIC anywhere PRIVATE any code inside the declaring class PROTECTED the declaring class and its descendants Reading or calling a member you may not see is a runtime error, trappable with TRY ... CATCH . Outside any method only PUBLIC is reachable. Methods CLASS PERSON PUBLIC Name FUNCTION Greet() PRINT \"Hello \" + ME.Name END FUNCTION END CLASS Methods can be called bare ( Greet() == ME.Greet() ) or explicitly ( ME.Greet() ). Method chaining Method chaining works on any expression returning a value (0.4): \"abc\" .TOUPPER().TRIM() Primitive methods STRING , NUMBER , BOOLEAN , and ARRAY values have methods (0.4/0.51). See Primitive Methods . Source OSLANG-SPEC.md §8, §12"
+    },
+    {
+      "id": "object-creation",
+      "title": "Object Creation",
+      "url": "docs/object-oriented/object-creation.html",
+      "summary": "NEW Class(), CONSTRUCTOR, constructor overloading, BASE().",
+      "content": "Object Creation NEW NEW Class() / NEW Class(args) calls the CONSTRUCTOR : VAR p = NEW PERSON( \"Ada\" ) Default constructor A class without a constructor gets a default parameterless constructor. Constructor overloading (0.3) Multiple constructors with different signatures are allowed; an ambiguous call is a compile error. BASE BASE(args) inside a CONSTRUCTOR calls the parent class's constructor on the object being built: CLASS CHILD : PARENT CONSTRUCTOR (label) BASE (label) END CONSTRUCTOR END CLASS The arguments written in the BASE(...) call are passed to the parent constructor, not the caller's own parameters. Object identity NEW creates a distinct object instance each time. Two NEW calls produce objects that are unequal by identity (0.8). Source: OSLANG-SPEC.md §8"
+    },
+    {
+      "id": "inheritance",
+      "title": "Inheritance",
+      "url": "docs/object-oriented/inheritance.html",
+      "summary": "Single inheritance, EXTENDS/:, VIRTUAL/OVERRIDE, BASE, implicit ME for inherited members.",
+      "content": "Inheritance Single inheritance only CLASS DOG : ANIMAL FUNCTION Speak() PRINT \"Woof!\" END FUNCTION END CLASS CLASS Child: Parent or CLASS Child EXTENDS Parent (0.3 introduced EXTENDS ). Inherited members Inherited fields and methods are available implicitly within the derived class: CLASS BASE PUBLIC Name END CLASS CHILD : BASE FUNCTION SHOW () PRINT Name \"hl-comment\" >' resolves through BASE END FUNCTION END CLASS VIRTUAL / OVERRIDE (0.3) A derived class must override virtual methods explicitly. Overriding a non-virtual method is an error. Implicit overriding (0.2) is superseded. CLASS ANIMAL VIRTUAL FUNCTION Speak() PRINT \"Animal sound\" END FUNCTION END CLASS CLASS DOG : ANIMAL OVERRIDE FUNCTION Speak() PRINT \"Woof!\" END FUNCTION END CLASS INTERFACE (0.2) A contract of member signatures. A class implementing it must provide public implementations; a PRIVATE / PROTECTED member does not satisfy the contract. A class may implement several interfaces. What is NOT supported Multiple class inheritance, abstract classes, static members. Source OSLANG-SPEC.md §8; OSLANG-0.72-SPEC.md"
+    },
+    {
+      "id": "member-access",
+      "title": "Member Access",
+      "url": "docs/object-oriented/member-access.html",
+      "summary": "Implicit ME, ME.NAME, visibility enforcement, ME outside object context.",
+      "content": "Member Access Implicit ME (0.72) ME is the current object. From 0.72 it may be omitted whenever the identifier resolves unambiguously — for reads and calls, properties and methods: FUNCTION Greet() PRINT Name \"hl-comment\" >' same as ME.Name SAVE() \"hl-comment\" >' same as ME.SAVE() END FUNCTION Explicit ME ME.NAME always refers to the current class and bypasses implicit resolution. CLASS PERSON PUBLIC Name FUNCTION SETNAME(Name) Name = Name.TRIM() \"hl-comment\" >' parameter ME.Name = Name \"hl-comment\" >' property END FUNCTION END CLASS ME outside an object context (0.73) ME is only valid when an object instance exists. Using ME in a free function is an error: FUNCTION MAIN() PRINT ME.Name \"hl-comment\" >' invalid unless MAIN is an instance method END FUNCTION Visibility enforcement PUBLIC / PRIVATE / PROTECTED are enforced on fields and methods. Reading or calling a member you may not see is a runtime error. Source OSLANG-0.73-SPEC.md §14–21; OSLANG-SPEC.md §8"
+    },
+    {
+      "id": "object-identity-equality",
+      "title": "Object Identity and Equality",
+      "url": "docs/object-oriented/object-identity-equality.html",
+      "summary": "OSLANG 0.8 core change: object identity, equality by value category, closure identity equality.",
+      "content": "Object Identity and Equality (OSLANG 0.8) Object identity (0.8 §2) Managed objects — arrays, class instances, closures, and enum sets — have logical identity independent of their physical memory representation . The specification defines observable identity semantics only. It must not prescribe native pointers, object offsets, handle representation, index-plus-generation implementation, heap layout, allocator strategy, or garbage collection. The implementation architecture has separately selected index-plus-generation handles, but that is not a language-level requirement, and no program may depend on it. Equality by value category (0.8 §3) Value category Equality NULL Equal only to NULL Boolean Value equality Number Value equality String Content equality Enum Enum type and member equality Array Object identity Class instance Object identity EnumSet Object identity Closure Object identity (0.8 breaking change) KeyEvent Preserved special-value behavior Physical heap allocation does not automatically confer language-level object identity. Closure equality — intentional breaking change (0.8 §4) Previous (before 0.8) OSLANG 0.8 Closure compared with itself Always unequal (non-reflexive) Equal (reflexive) Two distinct closures Unequal Unequal Two closures, identical bodies/captures Unequal Unequal (distinct instances) This is an intentional compatibility change warranting the 0.8 minor version. Programs relying on the previous non-reflexive behavior may need adjustment. Object lifetime (0.8 §7) Objects referenced by reachable language values remain valid. Unreachable objects may be reclaimed at implementation-defined times. No deterministic reclamation is promised. No finalizers, destructors, weak references, or explicit disposal semantics are introduced. Implementation status Current implementations do not yet implement identity-based closure equality. Implementation work is required to bring runtimes into compliance. The behavior is documented as specified; it is not assumed to be implemented. Migration from 0.73 Equality of NULL , booleans, numbers, strings, enums, arrays, class instances, enum sets is unchanged. A closure compared with itself now returns TRUE where it previously returned FALSE . Two distinct closures with identical bodies and captures still compare FALSE . Source: OSLANG-0.8-SPEC §2–4, §7, §9–10; OSLANG-SPEC.md §17"
+    },
+    {
+      "id": "runtime-behavior",
+      "title": "Runtime Behavior",
+      "url": "docs/runtime-error-handling/runtime-behavior.html",
+      "summary": "Execution model, object lifetime, reachability, no deterministic reclamation.",
+      "content": "Runtime Behavior Object lifetime (0.8 §7) Objects referenced by reachable language values must remain valid. Unreachable objects may be reclaimed at implementation-defined times. The language does not promise deterministic reclamation. No finalizers, destructors, weak references, or explicit disposal semantics are introduced. No prescribed memory strategy The specification does not prescribe garbage collection, reference counting, arenas, or any other physical memory strategy. The implementation may use index-plus-generation handles, but that is not a language-level requirement. Assignment preserves identity Assignment and parameter passing preserve object identity for managed objects; mutations are observable through aliases. Implementation status The osb.oslang reference implementation is currently at version 0.72 and does not yet implement identity-based closure equality. The new engine is under phased delivery; OSLANG.EXE does not exist yet. See Prerequisites and Execution Model . Source: OSLANG-0.8-SPEC §7; OSLANG-SPEC.md §17"
+    },
+    {
+      "id": "execution-model",
+      "title": "Execution Model",
+      "url": "docs/runtime-error-handling/execution-model.html",
+      "summary": "How OSLANG programs execute; entry point MAIN; implementation status.",
+      "content": "Execution Model Pipeline Lexing — source is tokenized (case-insensitive). Parsing — AST is built; declarations are order-independent. Symbol discovery → type resolution → semantic validation → execution. Entry point FUNCTION MAIN() is the entry point and runs first. It may take zero parameters or a single ARGS parameter. Command-line arguments Arguments arrive as the read-only ARGS array, exposed globally and as OSL.APP.ARGS . Runtime availability No official interpreter/runtime release has been published. OSLANG.EXE does not exist yet. When available, run a program with: OSLANG program.osl [arg1 arg2 ...] Errors at runtime Runtime errors surface through TRY ... CATCH , with ERR holding the message. EXIT(Code) ends the program. Source: OSLANG-SPEC.md §7; osb.oslang/README.md; OSLANG-0.8-SPEC §7"
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "url": "docs/runtime-error-handling/error-handling.html",
+      "summary": "TRY CATCH ERR END; four error categories; EXIT(Code).",
+      "content": "Error Handling TRY / CATCH (0.1) TRY \"hl-comment\" >' operation that may fail CATCH ERR PRINT ERR \"hl-comment\" >' ERR holds the error message END Catches runtime errors. ERR carries the error message. There is no second exception mechanism : I/O, JSON, and date errors all surface through CATCH . Error taxonomy (0.1) Four categories are distinguished: Lexical — invalid tokens/escapes. Syntax — malformed statements. Semantic — type errors, unknown symbols. Runtime — errors raised during execution. EXIT (0.7) EXIT(Code) ends the program with the given exit code. Source OSLANG-SPEC.md §6, §14"
+    },
+    {
+      "id": "runtime-errors",
+      "title": "Runtime Errors",
+      "url": "docs/runtime-error-handling/runtime-errors.html",
+      "summary": "Runtime error taxonomy and the ERR message.",
+      "content": "Runtime Errors Categories OSLANG 0.8 inherits the four-category error taxonomy from 0.1: Category Meaning Lexical Invalid token, escape, or lexeme. Syntax Malformed statement or expression. Semantic Type error, unknown symbol, invalid override. Runtime Error raised during program execution. 0.2 adds interface/implementation errors; 0.3 adds duplicate-declaration, unknown-symbol, invalid-inheritance, invalid-override, ambiguous-overload, circular- USING , and missing- MAIN errors. CATCH TRY ... CATCH ERR ... END catches runtime errors; ERR holds the message. Every OsFail* routes through the raise path so errors raised inside a call are visible to CATCH . Uncatchable failures Defects such as Conversions.ToDisplayString throwing for some value kinds can produce exceptions TRY/CATCH cannot catch in the reference implementation. These are implementation defects, not language guarantees. Allocation failure Allocation-failure semantics are unresolved and deferred (0.8 §8). There is no catchable out-of-memory behavior and no new CATCH semantics. Source: OSLANG-SPEC.md §14; OSLANG-0.8-SPEC §8; OSLANG-GAP.md §4"
+    },
+    {
+      "id": "input-output",
+      "title": "Input and Output",
+      "url": "docs/runtime-error-handling/input-output.html",
+      "summary": "PRINT SHOW INPUT CLEAR; OSL.CONSOLE terminal I/O.",
+      "content": "Input and Output Core I/O (0.1) Statement Purpose PRINT expr Print one expression; strings concatenated with + ; trailing newline. SHOW Like PRINT without the trailing newline (0.51). INPUT Read a line; always returns STRING . CLEAR Clear the screen. Terminal I/O: OSL.CONSOLE (0.7) Full-screen interactive terminal applications use OSL.CONSOLE (screen, cursor, output, colour, input, frames): WIDTH() HEIGHT() SIZE() RESIZED() SETCURSOR(Row, Col) GETCURSOR() HIDECURSOR() SHOWCURSOR() CLEAR() CLEARLINE() CLEARAREA(T, L, B, R) WRITE(Row, Col, Text) COLOR(Fg, Bg) RESETCOLOR() GETKEY() (blocks) READKEY() (non-blocking) KEYAVAILABLE() ENTER() EXIT() ALTERNATE() BEGINFRAME() ENDFRAME() FLUSH() BEEP() Terminal coordinates are 1-based . Keyboard event GETKEY() returns a key event object with KEY (enum KEYCODE ), CHAR (printable character or NULL ), CTRL , ALT , SHIFT . Source: OSLANG-SPEC.md §6, §11.1"
+    },
+    {
+      "id": "host-interaction",
+      "title": "Host Interaction",
+      "url": "docs/runtime-error-handling/host-interaction.html",
+      "summary": "OSL.APP, OSB.NET, ARGS; host-specific infrastructure.",
+      "content": "Host Interaction OSL.APP (0.7) Member Purpose ARGS Read-only command-line argument array (global and OSL.APP.ARGS ). NAME() Application name. EXIT(Code) End the program with the given exit code. OSB.NET (0.62, host extension) Member Purpose PING(Host) → { success, host, time } . DOWN(URL) / DOWN(URL, Options) Download; options timeout , headers . Response fields STATUS / HEADERS / BODY and verbs GET / POST / PUT / PATCH / DELETE / HEAD are future work , not specified in 0.62. Host-specific infrastructure OSB.* namespaces are host-specific infrastructure; application behavior belongs in the application, not the runtime. Source OSLANG-SPEC.md §11.8, §11.9"
+    },
+    {
+      "id": "stdlib-index",
+      "title": "Standard Library Overview",
+      "url": "docs/standard-library/index.html",
+      "summary": "Every module and public function present in the OSLANG 0.8 standard library, with layering rules.",
+      "content": "Standard Library Overview Layering rule (0.6 onward) OSLANG is three layers, and a feature belongs in exactly one: Layer Prefix Contents Language core — keywords, statements, types, semantics. No I/O beyond PRINT / INPUT / CLEAR . Standard library OSL.* generic capabilities: console, files, math, dates, JSON, i18n. Host extensions OSB.* host-specific infrastructure ( OSB.NET ). Application behavior belongs in the application ( KISS.OSL ), never in the runtime. Modules available in OSLANG 0.8 Module Since Description OSL.CONSOLE 0.7 Terminal screen, cursor, colour, keyboard, frames. OSL.FILE 0.4 File streams and operations. DIR 0.4 Directory operations. MATH 0.4 Mathematical functions and constants. DATE / TIME 0.5 Date and time types and namespaces. OSL.I18N 0.6 Internationalization. OSL.JSON 0.62 JSON parsing/stringify. OSL.CSV 0.62 CSV parsing/stringify. OSL.XML 0.62 XML parsing/stringify. OSL.CNF 0.62 OSB configuration. OSL.APP 0.7 ARGS , NAME , EXIT . OSB.NET 0.62 Host extension: PING , DOWN . Plus primitive methods on STRING , NUMBER , BOOLEAN , ARRAY (0.4/0.51). How to read this reference Each module page lists every public function present in the OSLANG 0.8 standard library, with name, purpose, parameters, return value, supported types, behavior, limitations, and examples. No APIs or signatures are invented; only what is specified in OSLANG-SPEC.md §11 . Deferred items PARSE(UserClass, Text) — binding text onto a user class — is deferred to a later version; in 0.62 PARSE is a library operation, not a grammar feature. Full HTTP verbs/auth/cookies, strict i18n missing-key mode, timezone-aware date/time, mouse/clipboard support are deferred. Source: OSLANG-SPEC.md §11, §15"
+    },
+    {
+      "id": "osl-console",
+      "title": "OSL.CONSOLE",
+      "url": "docs/standard-library/osl-console.html",
+      "summary": "Screen, cursor, output, colour, input, legacy key constants, screen modes, frames, BEEP.",
+      "content": "OSL.CONSOLE Since: 0.7 (keyboard enum typed in 0.72, renamed to KEYCODE in 0.73). Terminal coordinates are 1-based . API reference Group Members Purpose Size WIDTH() HEIGHT() SIZE() RESIZED() Console geometry. Cursor SETCURSOR(Row, Col) GETCURSOR() HIDECURSOR() SHOWCURSOR() Cursor positioning and visibility. Output CLEAR() CLEARLINE() CLEARLINE(Row) CLEARAREA(T,L,B,R) WRITE(Row, Col, Text) Screen output. Colour COLOR(Fg, Bg) RESETCOLOR() + BLACK BLUE GREEN CYAN RED MAGENTA YELLOW WHITE and BRIGHT_* variants Text colour. Input GETKEY() READKEY() KEYAVAILABLE() Keyboard input. Screen modes ENTER() EXIT() `ALTERNATE(TRUE\\ FALSE)` Alternate screen buffer. Frames BEGINFRAME() ENDFRAME() FLUSH() Frame buffering. Misc BEEP() Beep. Keyboard event GETKEY() blocks and returns a key event object: Property Type Meaning KEY KEYCODE enum The physical/logical key. CHAR STRING or NULL Printable character, or NULL. CTRL BOOLEAN Ctrl modifier. ALT BOOLEAN Alt modifier. SHIFT BOOLEAN Shift modifier. For printable keys, KEY is KEYCODE.UNKNOWN ; use Key.CHAR &lt;&gt; NULL to distinguish printable from special. Legacy key constants (0.73) OSL.CONSOLE.ESC , UP , DOWN , etc. now return KEYCODE enum values instead of strings, and are interchangeable with KEYCODE.* members. IF Key.KEY = OSL.CONSOLE .ESC THEN \"hl-comment\" >' equivalent to KEYCODE.ESC EXIT () END Example USING OSL.CONSOLE FUNCTION MAIN() OSL.CONSOLE .ENTER() OSL.CONSOLE .HIDECURSOR() TRY WHILE TRUE Key = OSL.CONSOLE .GETKEY() IF Key.KEY = KEYCODE.ESC THEN EXIT () END END CATCH ERR OSL.CONSOLE .SHOWCURSOR() OSL.CONSOLE . EXIT () PRINT ERR END END Implementation note: OSL.CONSOLE is host-provided; Osb.Lang standalone ships no console. The kernel port implements only 6 of 26 members. Source: OSLANG-SPEC.md §11.1; OSLANG-0.73-SPEC §9; OSLANG-GAP.md §2 (0.7)"
+    },
+    {
+      "id": "osl-file",
+      "title": "OSL.FILE",
+      "url": "docs/standard-library/osl-file.html",
+      "summary": "File streams: EXISTS READ READTEXT WRITE WRITETEXT APPEND READLINES WRITELINES CREATE DELETE DEL COPY MOVE RENAME SIZE EXTENSION NAME DIR OPEN.",
+      "content": "OSL.FILE Since: 0.4 (as FILE ), 0.7 (as OSL.FILE ). Namespace functions Member Purpose EXISTS(path) Test whether a path exists. READ(path) Read file contents. READTEXT(path) Read file as text. WRITE(path, ...) Write to a file. WRITETEXT(path, ...) Write text to a file. APPEND(path, ...) Append to a file. READLINES(path) Read file into lines. WRITELINES(path, ...) Write lines to a file. CREATE(path) Create a file. DELETE(path) / DEL(path) Delete a file. COPY(src, dst) Copy a file. MOVE(src, dst) Move a file. RENAME(src, dst) Rename a file. SIZE(path) File size. EXTENSION(path) File extension. NAME(path) File name. DIR(path) Directory listing. OPEN(path) Open a file stream. Stream members ( OPEN result) Member Purpose READLINE() Read a line. READ() Read contents. WRITE(Text) Write text. EOF() End-of-file test. CLOSE() Close the stream. Limitations FILE / DIR delegate I/O to the host; Osb.Lang alone implements none of them. Streams and paths are host-dependent. Source: OSLANG-SPEC.md §11.2"
+    },
+    {
+      "id": "dir",
+      "title": "DIR",
+      "url": "docs/standard-library/dir.html",
+      "summary": "Directory operations: EXISTS CREATE DELETE LIST FILES DIRS CURRENT CHANGE RENAME COPY.",
+      "content": "DIR Since: 0.4 (still bare in 0.61). API reference Member Purpose EXISTS(path) Test whether a directory exists. CREATE(path) Create a directory. DELETE(path) Delete a directory. LIST(path) List directory entries. FILES(path) List files. DIRS(path) List subdirectories. CURRENT() Current directory. CHANGE(path) Change directory. RENAME(src, dst) Rename a directory. COPY(src, dst) Copy a directory. Limitations DIR is host-provided; the kernel port does not implement it. Source: OSLANG-SPEC.md §11.3"
+    },
+    {
+      "id": "math",
+      "title": "MATH",
+      "url": "docs/standard-library/math.html",
+      "summary": "SQRT ABS POW FLOOR CEIL ROUND TRUNC SIGN MOD MIN MAX CLAMP RANDOM LOG LOG10 EXP trigonometry; PI E constants.",
+      "content": "MATH Since: 0.4. Constants Constant Meaning MATH.PI π MATH.E e Functions Member Purpose MATH.SQRT(x) Square root. MATH.ABS(x) Absolute value. MATH.POW(x, y) x to the power y. MATH.FLOOR(x) Floor. MATH.CEIL(x) Ceiling. MATH.ROUND(x) / MATH.ROUND(x, digits) Round. MATH.TRUNC(x) / MATH.TRUNC(x, digits) Truncate. MATH.SIGN(x) Sign. MATH.MOD(x, y) Modulo. MATH.MIN(a, b) / MATH.MAX(a, b) Min / max. MATH.CLAMP(x, min, max) Clamp. MATH.RANDOM() / MATH.RANDOM(min, max) Random number. MATH.LOG(x) / MATH.LOG10(x) Logarithm. MATH.EXP(x) Exponential. MATH.SIN/COS/TAN/ASIN/ACOS/ATAN/ATAN2 Trigonometry (radians). Notes Bare global SQRT / ABS / POW / FLOOR / CEIL were removed in 0.4 in favor of MATH.* . The kernel port includes MATH.* (28 members) plus the legacy bare functions. Source: OSLANG-SPEC.md §11.4"
+    },
+    {
+      "id": "date-time",
+      "title": "DATE and TIME",
+      "url": "docs/standard-library/date-time.html",
+      "summary": "DATE and TIME primitive types and namespaces; no implicit arithmetic or timezones.",
+      "content": "DATE and TIME Since: 0.5. DATE Constructor Purpose DATE.NOW() Current date. DATE.NEW(Y, M, D) Date from year/month/day. DATE.FROMNUMBER(UnixEpoch) Date from Unix epoch. Method Purpose YEAR() MONTH() DAY() Components. DAYOFWEEK() DAYOFYEAR() Ordinals. MONTHNAME() DAYNAME() Names. ISLEAPYEAR() Leap-year test. DAYSINMONTH() Days in month. FORMAT(Pattern) Formatted string. TONUMBER() / TOSTRING() Conversion. TIME Constructor Purpose TIME.NOW() Current time. TIME.NEW(H, M, S) Time from hour/min/sec. TIME.FROMNUMBER(Seconds) Time from seconds. TIME.MIDNIGHT() Midnight. Method Purpose HOUR() MINUTE() SECOND() MILLISECOND() Components. FORMAT(Pattern) Formatted string. TONUMBER() / TOSTRING() Conversion. Comparison DATE and TIME values compare chronologically. Limitations No implicit date/time arithmetic. No timezone objects. No duration type. DATETIME is not a primitive; it is the structural array [DATE, TIME] . Source: OSLANG-SPEC.md §11.5"
+    },
+    {
+      "id": "osl-i18n",
+      "title": "OSL.I18N",
+      "url": "docs/standard-library/osl-i18n.html",
+      "summary": "Internationalization: GET HAS KEYS LANGUAGE SETLANGUAGE LANGUAGES LOAD LOADLANGUAGE RELOAD UNLOAD DEFAULT SETDEFAULT SETFALLBACK.",
+      "content": "OSL.I18N Since: 0.6. API reference Member Purpose GET(Key, …) Get a translation (positional {0} placeholders). HAS(Key) Test whether a key exists. KEYS() List all keys. LANGUAGE() Current language. SETLANGUAGE(Lang) Set current language. LANGUAGES() List loaded languages. LOAD(Path) Load a resource file. LOADLANGUAGE(Lang, Path) Load a language from a file. RELOAD(Lang?) Reload. UNLOAD(Lang) Unload a language. DEFAULT() Default language. SETDEFAULT(Lang) Set default language. SETFALLBACK(Lang) Set fallback language. Resource files .I18N files are UTF-8 key=value with # comments and {0} positional placeholders. A missing translation returns the key itself (not an error). Exactly one explicit fallback language; no parent-locale fallback. Limitations I18nNamespace.Call accepts a basePath the interpreter never supplies, so only the process base directory is searched (host wiring gap). Source: OSLANG-SPEC.md §11.6; OSLANG-GAP.md §2 (0.6)"
+    },
+    {
+      "id": "osl-json",
+      "title": "OSL.JSON",
+      "url": "docs/standard-library/osl-json.html",
+      "summary": "PARSE STRINGIFY READ WRITE; PARSE(UserClass, Text) deferred.",
+      "content": "OSL.JSON Since: 0.62. API reference Member Purpose OSL.JSON.PARSE(Text) Parse a JSON string. OSL.JSON.STRINGIFY(Value) Stringify a value. OSL.JSON.STRINGIFY(Value, TRUE) Pretty-printed stringify. OSL.JSON.READ(path) Read JSON from a file. OSL.JSON.WRITE(...) Write JSON to a file. Deferred PARSE(UserClass, Text) — binding text onto a user class — is deferred to a later version; in 0.62 PARSE is a library operation, not a grammar feature. Limitations Conversions.ToDisplayString throws for some value kinds (JSON values included), so PRINT OSL.JSON.PARSE(\"{}\") can crash with an uncaught exception in the reference implementation. Source: OSLANG-SPEC.md §11.7; OSLANG-GAP.md §2 (0.62)"
+    },
+    {
+      "id": "osl-csv",
+      "title": "OSL.CSV",
+      "url": "docs/standard-library/osl-csv.html",
+      "summary": "PARSE STRINGIFY READ WRITE APPEND.",
+      "content": "OSL.CSV Since: 0.62. API reference Member Purpose OSL.CSV.PARSE(Content) Parse CSV content. OSL.CSV.PARSE(Content, TRUE) Parse with header handling. OSL.CSV.STRINGIFY(Data) Stringify data to CSV. OSL.CSV.READ() Read CSV from a file. OSL.CSV.WRITE() Write CSV to a file. OSL.CSV.APPEND() Append CSV to a file. Source: OSLANG-SPEC.md §11.7"
+    },
+    {
+      "id": "osl-xml",
+      "title": "OSL.XML",
+      "url": "docs/standard-library/osl-xml.html",
+      "summary": "PARSE STRINGIFY READ WRITE; node members NAME VALUE ATTRIBUTES CHILDREN CHILD HAS.",
+      "content": "OSL.XML Since: 0.62. API reference Member Purpose OSL.XML.PARSE(Text) Parse XML. OSL.XML.STRINGIFY(Value) Stringify to XML. OSL.XML.READ(path) Read XML from a file. OSL.XML.WRITE(...) Write XML to a file. Node members (on parsed nodes) Member Purpose NAME() Node name. VALUE() Node value. ATTRIBUTES() Node attributes. CHILDREN() Child nodes. CHILD() Named child. HAS() Existence test. Limitations OSL.XML stringification is broken in the reference implementation: EscapeXml re-appends original characters instead of entities, so writing text containing &amp; &lt; &gt; \" ' produces invalid XML. Source: OSLANG-SPEC.md §11.7; OSLANG-GAP.md §2 (0.62)"
+    },
+    {
+      "id": "osl-cnf",
+      "title": "OSL.CNF",
+      "url": "docs/standard-library/osl-cnf.html",
+      "summary": "OSB configuration: READ WRITE GET SET HAS SAVE DELETE KEYS.",
+      "content": "OSL.CNF Since: 0.62. Purpose OSB configuration (not a generic format). API reference Member Purpose OSL.CNF.READ(path) Read a config file. OSL.CNF.WRITE(Config, path) Write a config to a file. On the returned object: Member Purpose GET(key) Get a value. SET(key, value) Set a value. HAS(key) Existence test. SAVE() Save. DELETE(key) Delete a key. KEYS() List keys. Limitations OSL.CNF has no way to create an empty config (only READ produces one). Source: OSLANG-SPEC.md §11.7"
+    },
+    {
+      "id": "osl-app",
+      "title": "OSL.APP",
+      "url": "docs/standard-library/osl-app.html",
+      "summary": "ARGS NAME EXIT.",
+      "content": "OSL.APP Since: 0.7. API reference Member Purpose ARGS Read-only command-line argument array (global and OSL.APP.ARGS ). NAME() Application name. EXIT(Code) End the program with the given exit code. Notes EXIT() is not implemented in the reference implementation ( Osb.Lang ); the kernel has OSL.APP.EXIT but the host relies on the app. Source: OSLANG-SPEC.md §11.8; OSLANG-GAP.md §2 (0.7)"
+    },
+    {
+      "id": "osb-net",
+      "title": "OSB.NET",
+      "url": "docs/standard-library/osb-net.html",
+      "summary": "Host extension: PING DOWN (future verbs GET POST PUT PATCH DELETE HEAD).",
+      "content": "OSB.NET Since: 0.62 (host extension). API reference Member Purpose Returns OSB.NET.PING(Host) Ping a host. { success, host, time } OSB.NET.DOWN(URL) / OSB.NET.DOWN(URL, Options) Download a URL. Options: timeout , headers . Response object Response fields STATUS , HEADERS , BODY . Verbs — future work Verbs GET / POST / PUT / PATCH / DELETE / HEAD and auth/cookies are future work , not specified in 0.62. Limitations OSB.NET is a host extension; the kernel port does not implement it. Source: OSLANG-SPEC.md §11.9"
+    },
+    {
+      "id": "primitive-methods",
+      "title": "Primitive Methods",
+      "url": "docs/standard-library/primitive-methods.html",
+      "summary": "STRING NUMBER BOOLEAN ARRAY methods; callback-taking methods take named functions.",
+      "content": "Primitive Methods Since: 0.4 (extended 0.51). Methods are called on values: \"abc\".TOUPPER() . Zero-argument methods also read as properties: arr.FIRST is arr.FIRST() . STRING TOUPPER() TOLOWER() TRIM() STARTSWITH(v) ENDSWITH(v) CONTAINS(v) INDEXOF(v) SUBSTR(start, length) REPLACE(old, new) SPLIT(sep) COUNT() ISEMPTY() REVERSE() TOSTRING() PADSTART(len, pad) PADEND(len, pad) REPEAT(n) LEFT(n) RIGHT(n) FIND(v) INSERT(v, pos) REMOVE(pos) JOIN(sep) . NUMBER TOSTRING() ABS() FLOOR() CEIL() TRUNC([digits]) ISINTEGER() BETWEEN(min, max) . BOOLEAN TOSTRING() TOGGLE() . ARRAY COUNT() FIRST() LAST() CONTAINS(v) INDEXOF(v) FINDINDEX(f) FOREACH(f) ADD(v) REMOVE(v) CLEAR() REVERSE() SORT() MAP(f) FILTER(f) ANY(f) SOME(f) ALL(f) REDUCE(f, initial) PUSH(v) POP() FLAT() FLATMAP(f) JOIN(sep) . Arrays stay homogeneous; SORT() does not mutate (spec); the kernel port mutates in place — a documented drift. Callbacks Callback-taking methods take a named function (0.4). Arrow functions (0.51) and closures work as callbacks too. Mutation drift The mutating methods ( ADD , PUSH , POP , REMOVE , CLEAR , REVERSE , SORT ) change the array they are called on. The host leaves SORT() non-mutating and returns a new array; the kernel mutates in place. One of the two should change — this is unresolved spec drift. Source: OSLANG-SPEC.md §12"
+    },
+    {
+      "id": "examples-index",
+      "title": "Examples Index",
+      "url": "docs/examples/index.html",
+      "summary": "Progressive learning material covering every major documented language feature.",
+      "content": "Examples Index Progressive learning material covering every major documented OSLANG 0.8 language feature. Every example uses actual OSLANG 0.8 syntax consistent with the official grammar and only documented APIs. Unless explicitly labeled executed and validated , examples are illustrative — no official OSLANG 0.8 interpreter release is available to execute them against. Example Covers Source First Program FUNCTION MAIN() , PRINT samples/seed/hello.osl Variables and Types VAR , GLOBAL , literals, type stability OSLANG-SPEC.md §3–4 Expressions Operators, precedence OSLANG-SPEC.md §5 Control Flow IF , WHILE , FOR , SWITCH OSLANG-SPEC.md §6 Functions Declarations, parameters, arrow functions, closures OSLANG-SPEC.md §5, §7 Objects and Methods Classes, constructors, inheritance, ME samples/seed/class_demo.osl Standard Library OSL.CONSOLE , OSL.FILE , MATH , DATE , OSL.JSON OSLANG-SPEC.md §11 Advanced Enum sets, closures, object identity/equality (0.8) OSLANG-0.8-SPEC.md §3–5 Each example links to its corresponding reference page."
+    },
+    {
+      "id": "ex-first-program",
+      "title": "First Program",
+      "url": "docs/examples/first-program.html",
+      "summary": "Hello world in OSLANG.",
+      "content": "Example: First Program FUNCTION MAIN() PRINT \"Hello, OSLANG 0.8 !\" END FUNCTION Line by line Line Explanation FUNCTION MAIN() Declares the entry-point function. Every OSLANG program needs one. PRINT \"Hello, OSLANG 0.8!\" Prints the string; PRINT adds a trailing newline. END FUNCTION Ends the function declaration. Key points FUNCTION MAIN() is required as the entry point. Statements end at the end of the line — no semicolons. Keywords are case-insensitive. Validation status: illustrative. Valid OSLANG 0.8 syntax; not executed against an official runtime (none published). Reference: Functions · PRINT"
+    },
+    {
+      "id": "ex-variables-types",
+      "title": "Variables and Types",
+      "url": "docs/examples/variables-types.html",
+      "summary": "VAR, GLOBAL, literals, type stability.",
+      "content": "Example: Variables and Types FUNCTION MAIN() VAR count = 5 VAR name = \"Ada\" GLOBAL appName = \"OSLANG\" PRINT name + \" has \" + count + \" apples.\" PRINT appName END FUNCTION Line by line Line Explanation VAR count = 5 Declares a local NUMBER variable. VAR name = \"Ada\" Declares a local STRING variable. GLOBAL appName = \"OSLANG\" Declares a global variable. PRINT name + \" has \" + count + \" apples.\" Concatenates strings and numbers; prints the result. What this demonstrates Local ( VAR ) and global ( GLOBAL ) declarations. String concatenation with + . Type stability: once count holds a NUMBER , it keeps that type. Validation status: illustrative. Reference: Variables and Constants · Primitive Types · Type Rules"
+    },
+    {
+      "id": "ex-expressions",
+      "title": "Expressions",
+      "url": "docs/examples/expressions.html",
+      "summary": "Arithmetic, comparison, logical operators; precedence.",
+      "content": "Example: Expressions FUNCTION MAIN() VAR a = 10 VAR b = 3 PRINT a + b \"hl-comment\" >' 13 PRINT a - b \"hl-comment\" >' 7 PRINT a * b \"hl-comment\" >' 30 PRINT a / b \"hl-comment\" >' 3.333 ... PRINT a MOD b \"hl-comment\" >' 1 PRINT a ** b \"hl-comment\" >' 1000 PRINT a = b \"hl-comment\" >' FALSE PRINT a &lt;&gt; b \"hl-comment\" >' TRUE PRINT a &gt; b \"hl-comment\" >' TRUE PRINT a AND (b = 2 ) \"hl-comment\" >' FALSE PRINT NOT (a = b) \"hl-comment\" >' TRUE END FUNCTION Operator precedence (highest first) * → unary - / NOT → / / / % / MOD → + / - → comparisons → = / &lt;&gt; → AND → OR → assignment = / += . Use parentheses to make grouping explicit. Validation status: illustrative. Reference: Arithmetic Operators · Comparison Operators · Logical Operators · Operator Precedence"
+    },
+    {
+      "id": "ex-control-flow",
+      "title": "Control Flow",
+      "url": "docs/examples/control-flow.html",
+      "summary": "IF, WHILE, FOR, DO WHILE, SWITCH/CASE/DEFAULT, BREAK, CONTINUE.",
+      "content": "Example: Control Flow FUNCTION MAIN() VAR score = 85 IF score &gt;= 90 THEN PRINT \"A\" ELIF score &gt;= 80 THEN PRINT \"B\" ELSE PRINT \"C or below\" END VAR i = 0 WHILE i &lt; 3 PRINT i i = i + 1 END VAR day = 2 SWITCH day CASE 1 PRINT \"Monday\" CASE 2 PRINT \"Tuesday\" DEFAULT PRINT \"Other day\" END END FUNCTION What this demonstrates IF / ELIF / ELSE / END (first match only; no fall-through in SWITCH ). WHILE loop. SWITCH / CASE / DEFAULT / END . BREAK exits a loop or SWITCH ; CONTINUE skips to the next iteration. Validation status: illustrative. Reference: Conditional Statements · Loops · Flow-Control Statements"
+    },
+    {
+      "id": "ex-functions",
+      "title": "Functions",
+      "url": "docs/examples/functions.html",
+      "summary": "Function declarations, parameters, return values, arrow functions, closures.",
+      "content": "Example: Functions FUNCTION Add(A, B) RETURN A + B END FUNCTION FUNCTION MAIN() PRINT Add( 2 , 3 ) \"hl-comment\" >' 5 VAR double = X =&gt; X * 2 \"hl-comment\" >' arrow function / closure PRINT double( 7 ) \"hl-comment\" >' 14 END FUNCTION What this demonstrates Function declaration with parameters and RETURN . Parameters passed by value. Arrow function (0.51) capturing nothing here; closures capture their enclosing scope. Validation status: illustrative. Reference: Function Declarations · Parameters · Return Values · Closures"
+    },
+    {
+      "id": "ex-objects-methods",
+      "title": "Objects and Methods",
+      "url": "docs/examples/objects-methods.html",
+      "summary": "Classes, constructors, properties, methods, inheritance, ME.",
+      "content": "Example: Objects and Methods USING OSL.CONSOLE CLASS Animal PUBLIC Name CONSTRUCTOR (n) ME.Name = n END CONSTRUCTOR FUNCTION Speak() PRINT \"Animal sound\" END FUNCTION END CLASS CLASS Dog : Animal OVERRIDE FUNCTION Speak() PRINT \"Woof! I am \" + ME.Name END FUNCTION END CLASS FUNCTION MAIN() VAR d = NEW Dog( \"Rex\" ) PRINT d.Name \"hl-comment\" >' Rex d.Speak() \"hl-comment\" >' Woof! I am Rex END FUNCTION What this demonstrates CLASS , fields, CONSTRUCTOR , NEW . Single inheritance ( : Animal ). OVERRIDE , ME . Method call d.Speak() . Validation status: illustrative. Reference: Objects and Classes · Object Creation · Inheritance · Member Access"
+    },
+    {
+      "id": "ex-stdlib",
+      "title": "Standard Library Usage",
+      "url": "docs/examples/stdlib.html",
+      "summary": "OSL.CONSOLE, OSL.FILE, MATH, DATE/TIME, OSL.JSON examples.",
+      "content": "Example: Standard Library Usage USING OSL.CONSOLE USING OSL.FILE FUNCTION MAIN() VAR now = DATE .NOW() PRINT \"Year: \" + now.YEAR() VAR nums = [ 1 , 2 , 3 , 4 , 5 ] PRINT \"Sum: \" + REDUCE(nums, 0 , FUNCTION (a, b) RETURN a + b END FUNCTION ) IF OSL.FILE .EXISTS( \"config.cnf\" ) THEN PRINT \"Config found.\" END END FUNCTION Note: REDUCE takes a named function callback; arrow functions work too. Array literal syntax and DATE.NOW() are shown for illustration; confirm exact array-literal and callback behavior against the runtime. Other standard-library examples MATH.SQRT(16) → 4 OSL.CONSOLE.WRITE(1, 1, \"Hello\") OSL.JSON.STRINGIFY({a: 1}) Validation status: illustrative. Some calls (array literals, object literals, REDUCE signature) depend on implementation details not fully pinned by the specification; treat as illustrative until a compliant runtime confirms them. Reference: Standard Library · DATE/TIME · OSL.FILE · OSL.JSON · Primitive Methods"
+    },
+    {
+      "id": "ex-advanced",
+      "title": "Advanced Examples",
+      "url": "docs/examples/advanced.html",
+      "summary": "Enum sets, closures, object identity and equality (0.8), interactive console application.",
+      "content": "Example: Advanced (OSLANG 0.8) Enum sets ENUM PERMISSION READ WRITE EXECUTE END ENUM FUNCTION MAIN() VAR Permissions = PERMISSION.READ | PERMISSION.WRITE IF Permissions.CONTAINS(PERMISSION.READ) THEN PRINT \"Can read\" END END FUNCTION Closures and capture FUNCTION MakeAdder(X) RETURN Y =&gt; X + Y END FUNCTION FUNCTION MAIN() VAR add5 = MakeAdder( 5 ) PRINT add5( 3 ) \"hl-comment\" >' 8 END FUNCTION Captured primitive X is copied into the closure environment. Object identity and equality (0.8) FUNCTION MAIN() VAR a = NEW Dog( \"Rex\" ) VAR b = NEW Dog( \"Rex\" ) PRINT a = b \"hl-comment\" >' FALSE — distinct instances, identity equality VAR c = a PRINT a = c \"hl-comment\" >' TRUE — same instance VAR f1 = X =&gt; X + 1 VAR f2 = X =&gt; X + 1 PRINT f1 = f1 \"hl-comment\" >' TRUE — reflexive ( 0.8 ) PRINT f1 = f2 \"hl-comment\" >' FALSE — distinct closures END FUNCTION What this demonstrates (0.8) Enum sets via \\| and CONTAINS() . Closure creation and capture. Object identity: distinct instances unequal; same instance equal. Closure identity equality: reflexive self-comparison; distinct closures unequal. Implementation status (0.8): identity-based closure equality is specified but not yet implemented in current runtimes. The f1 = f1 → TRUE behavior requires implementation work. Treat this example as illustrative of the specification, not as confirmed runtime behavior. Validation status: illustrative for the 0.8 identity behavior; syntax is valid OSLANG 0.8. Reference: Object Identity and Equality · Closures · Enums"
+    }
+  ]
+}
