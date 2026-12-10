@@ -22,9 +22,9 @@ OSLANG scripts run on the OSB platform and can access host capabilities through 
 - `osbkt` — userspace syscall toolkit.
 - `osb.toolkit` / `osb.xwin` — GUI stack.
 - `osb.core` — MiniCoreLib runtime stubs.
-- `osb.docs` — OSB technical documentation.
+- `osb.knowledge` — OSB technical documentation (canonical source).
 - `oslang.vscode` — OSLANG VS Code/VSCodium extension.
 
 ## What this site does not do
 
-This site does not duplicate the OSB product website's content. It focuses exclusively on the OSLANG language and its documentation. For OSB system architecture, kernel internals, and operating-system features, see the [OSB product website](https://osb-foundation.github.io/osb.site/) and [`osb.docs`](https://github.com/osb-foundation/osb.docs).
+This site does not duplicate the OSB product website's content. It focuses exclusively on the OSLANG language and its documentation. For OSB system architecture, kernel internals, and operating-system features, see the [OSB product website](https://osb-foundation.github.io/osb.site/) and [`osb.knowledge`](https://github.com/osb-foundation/osb.knowledge).
